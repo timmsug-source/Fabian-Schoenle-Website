@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { ANFRAGE_ANKER } from '@/lib/constants'
-import { metaEreignis } from '@/lib/meta'
+import { metaLead } from '@/lib/meta'
 import { useOeffnenPerKlick } from '@/lib/useOeffnenPerKlick'
 
 type Feld = {
@@ -91,7 +91,7 @@ export default function AnfrageFormular() {
       })
       if (!res.ok) throw new Error()
       setGesendet(true)
-      metaEreignis('Lead')
+      metaLead()
     } catch {
       setFehler('Senden fehlgeschlagen. Bitte versuche es später erneut.')
     } finally {

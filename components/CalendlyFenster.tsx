@@ -9,7 +9,7 @@ import CalendlyEinbettung from '@/components/ui/CalendlyEinbettung'
 /**
  * Calendly als Fenster auf der Seite statt als externe Seite calendly.com.
  *
- * Grund: Buchungen sollen als „Schedule“ beim Meta-Pixel ankommen. Calendly
+ * Grund: Buchungen sollen als „Lead“ beim Meta-Pixel ankommen. Calendly
  * kann den Pixel selbst nur im kostenpflichtigen Tarif einbinden. Läuft der
  * Kalender auf der eigenen Seite, meldet er jede Buchung per postMessage, und
  * MetaPixel.tsx macht daraus das Ereignis.

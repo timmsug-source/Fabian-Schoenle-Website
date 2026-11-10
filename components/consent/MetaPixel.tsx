@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { CONSENT_EVENT, leseEinwilligung } from '@/lib/consent'
 import { META_PIXEL_ID } from '@/lib/constants'
-import { META_AUSSTEHEND, metaEreignis } from '@/lib/meta'
+import { META_AUSSTEHEND, metaLead } from '@/lib/meta'
 
 declare global {
   interface Window {
@@ -29,8 +29,8 @@ declare global {
  * Cookies loescht der Banner (loescheMetaCookies).
  *
  * Ereignisse: Buchungen in Calendly meldet der Kalender per postMessage an
- * die Seite, egal ob im Fenster oder eingebettet. Hier wird daraus „Schedule“.
- * Die Formulare melden „Lead“ bzw. „Contact“ selbst, siehe lib/meta.ts.
+ * die Seite, egal ob im Fenster oder eingebettet. Hier wird daraus ein „Lead“.
+ * Die Formulare melden ihren Lead selbst, siehe lib/meta.ts.
  */
 export default function MetaPixel() {
   const [erlaubt, setErlaubt] = useState(false)
@@ -50,7 +50,7 @@ export default function MetaPixel() {
   useEffect(() => {
     function onMessage(e: MessageEvent) {
       if (e.origin !== 'https://calendly.com') return
-      if (e.data?.event === 'calendly.event_scheduled') metaEreignis('Schedule')
+      if (e.data?.event === 'calendly.event_scheduled') metaLead()
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
