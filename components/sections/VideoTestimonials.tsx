@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import WeiterLink from '@/components/ui/WeiterLink'
 
 type VideoTestimonial = {
   src: string
@@ -36,6 +37,8 @@ type VideoTestimonialsProps = {
    * lohnt sich, wo es nur zwei sind.
    */
   anordnung?: 'raster' | 'gestapelt'
+  /** Interner Textlink unter den Karten, z. B. zur Abnehmcoaching-Seite */
+  weiterLink?: { href: string; text: string; vorText?: string }
 }
 
 const goldText = {
@@ -324,6 +327,7 @@ export default function VideoTestimonials({
   intro,
   videos,
   anordnung = 'raster',
+  weiterLink,
 }: VideoTestimonialsProps) {
   const gestapelt = anordnung === 'gestapelt'
   return (
@@ -359,6 +363,13 @@ export default function VideoTestimonials({
           <TestimonialKarte key={i} video={v} index={i} gestapelt={gestapelt} />
         ))}
       </div>
+
+      {weiterLink && (
+        <div className="mt-10 flex flex-wrap items-center justify-center text-center animate-fade-up">
+          {weiterLink.vorText && <span className="font-inter text-sm md:text-base mr-1.5" style={{ color: '#7B8792' }}>{weiterLink.vorText}</span>}
+          <WeiterLink href={weiterLink.href}>{weiterLink.text}</WeiterLink>
+        </div>
+      )}
     </section>
   )
 }

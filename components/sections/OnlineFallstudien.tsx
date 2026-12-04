@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
+import WeiterLink from '@/components/ui/WeiterLink'
 
 export type OnlineFallstudie = {
   name: string
@@ -48,11 +49,14 @@ export default function OnlineFallstudien({
   headline,
   headlineAccent,
   faelle,
+  weiterLink,
 }: {
   label?: string
   headline: string
   headlineAccent?: string
   faelle: OnlineFallstudie[]
+  /** Interner Textlink unter den Karten, z. B. zur Abnehmcoaching-Seite */
+  weiterLink?: { href: string; text: string; vorText?: string }
 }) {
   const [video, setVideo] = useState<{ src: string; name: string } | null>(null)
 
@@ -82,6 +86,13 @@ export default function OnlineFallstudien({
             <Karte key={f.name} fall={f} onVideo={() => f.video && setVideo({ src: f.video, name: f.name })} />
           ))}
         </div>
+
+        {weiterLink && (
+          <div className="mt-10 flex flex-wrap items-center justify-center text-center">
+            {weiterLink.vorText && <span className="font-inter text-sm md:text-base mr-1.5" style={{ color: '#7B8792' }}>{weiterLink.vorText}</span>}
+            <WeiterLink href={weiterLink.href}>{weiterLink.text}</WeiterLink>
+          </div>
+        )}
       </div>
 
       {video && <VideoFenster src={video.src} name={video.name} onSchliessen={() => setVideo(null)} />}

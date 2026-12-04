@@ -27,6 +27,8 @@ Fallback (aktueller Text) — es geht also nichts kaputt.
 | Muster-Check | `muster_title_1` | Titel Zeile 1 | Wenn dein Körper nicht mehr so |
 | Muster-Check | `muster_title_2` | Titel Zeile 2 | belastbar ist wie früher |
 | Muster-Check | `muster_intro` | Intro | Diese Symptome sind kein Zufall, sondern ein Signal deines Körpers. Tippe an, was auf dich zutrifft. |
+| Muster-Check | `muster_abnehm_hinweis` | Hinweis vor dem Link zum Abnehmcoaching | Vor allem Bauchfett oder Jo-Jo-Effekt? |
+| Muster-Check | `muster_abnehm_link` | Link zum Abnehmcoaching (Text) | Mehr zum Abnehmcoaching |
 | Wahrheit | `wahrheit_label` | Kicker-Label | Die Wahrheit |
 | Wahrheit | `wahrheit_title_1` | Titel Zeile 1 | Warum deine Ansätze bisher |
 | Wahrheit | `wahrheit_title_2` | Titel Zeile 2 | keine Ergebnisse lieferten |
@@ -72,6 +74,7 @@ Fallback (aktueller Text) — es geht also nichts kaputt.
 | Video-Testimonials | `fallstudien_cta_highlight` | CTA Highlight (gold) | maßgeschneiderte Strategie |
 | Video-Testimonials | `fallstudien_cta_title_2` | CTA Titel Teil 2 | , die deine Bedürfnisse und deinen Terminkalender berücksichtigt |
 | Video-Testimonials | `fallstudien_cta_button` | CTA-Button | Kostenlose Performance-Analyse buchen |
+| Video-Testimonials | `fallstudien_abnehm_link` | Link zum Abnehmcoaching (Text) | So läuft das Abnehmcoaching für Männer ab |
 | Vergleich | `vergleich_label` | Kicker-Label | Der Unterschied |
 | Vergleich | `vergleich_title_1` | Titel Teil 1 | Warum du |
 | Vergleich | `vergleich_highlight` | Highlight (gold) | mit mir |
@@ -111,6 +114,8 @@ Fallback (aktueller Text) — es geht also nichts kaputt.
 | FAQ | `faq6_antwort` | Antwort 6 | Ja. Die gesamte Zusammenarbeit läuft online ab — Erstgespräch, Analysen, Check-ins, Tracking. Du brauchst nichts außer einem Laptop oder Smartphone und die Bereitschaft, die Analyse-Kits zu nutzen. |
 | FAQ | `faq7_frage` | Frage 7 | Was passiert nach dem Erstgespräch? |
 | FAQ | `faq7_antwort` | Antwort 7 | Du bekommst eine ehrliche Einschätzung deiner Situation — und einen klaren Vorschlag, wie eine Zusammenarbeit aussehen würde. Kein Druck, keine Verpflichtung. Du entscheidest danach in Ruhe. |
+| FAQ | `faq13_frage` | Frage 13 | Hilft mir das Coaching auch beim Abnehmen? |
+| FAQ | `faq13_antwort` | Antwort 13 (HTML, enthält den internen Link zu /abnehmcoaching) | Ja. Bei den meisten meiner Kunden gehört weniger Körperfett, vor allem am Bauch, zu den Zielen. … liest du auf der Seite zum <a href="/abnehmcoaching">Abnehmcoaching für Männer</a>. |
 
 ## Muster-Check — interaktive Karten & Ergebnis-Anzeige
 

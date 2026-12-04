@@ -161,6 +161,7 @@ export default function ErnaehrungsberatungFrankfurtPage() {
       <VideoTestimonials
         headline="So sieht Abnehmen neben"
         headlineAccent="Job, Familie und Privatleben aus."
+        weiterLink={{ href: '/abnehmcoaching', vorText: 'Geht auch komplett online:', text: 'Abnehmcoaching für Männer' }}
         intro="Nachhaltige Ergebnisse trotz hoher Verantwortung und wenig Zeit."
         videos={[
           {

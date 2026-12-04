@@ -5,6 +5,7 @@ import { useState } from 'react'
 import SectionLabel from '@/components/ui/SectionLabel'
 import { ANFRAGE_ANKER } from '@/lib/constants'
 import { Rich } from '@/components/Rich'
+import WeiterLink from '@/components/ui/WeiterLink'
 
 const goldText = {
   backgroundImage: 'linear-gradient(#C9A84C, #E8D49A)',
@@ -362,6 +363,15 @@ export default function MusterCheck({ content = {} }: { content?: Record<string,
             ? (txt(content, 'muster_cta_note_active', 'Wir besprechen genau die Punkte, die du markiert hast.'))
             : (txt(content, 'muster_cta_note_inactive', 'Markiere zuerst, was auf dich zutrifft.'))}
         />
+        {/* Interner Link für alle, bei denen Bauchfett oder Jo-Jo im Vordergrund
+            steht. Bewusst immer sichtbar statt erst nach der Auswahl: Google
+            klickt nichts an und fände den Link sonst nicht. */}
+        <p className="mt-5 font-inter text-sm" style={{ color: '#7B8792' }}>
+          <span {...cms('muster_abnehm_hinweis')}>{txt(content, 'muster_abnehm_hinweis', 'Vor allem Bauchfett oder Jo-Jo-Effekt?')}</span>{' '}
+          <WeiterLink href="/abnehmcoaching" cmsFeld="muster_abnehm_link" className="!text-sm">
+            {txt(content, 'muster_abnehm_link', 'Mehr zum Abnehmcoaching')}
+          </WeiterLink>
+        </p>
       </div>
       </div>
       </div>

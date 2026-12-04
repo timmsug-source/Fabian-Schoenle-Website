@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { ANFRAGE_ANKER } from '@/lib/constants'
 import { Rich } from '@/components/Rich'
+import WeiterLink from '@/components/ui/WeiterLink'
 
 interface Fallstudie {
   name: string
@@ -437,6 +438,13 @@ export default function FallstudienSection({
               Weitere Rezensionen folgen
             </div>
           )}
+        </div>
+
+        {/* Interner Link: Wer die Kilo-Ergebnisse liest, sucht oft genau das */}
+        <div className="mt-6 flex justify-center animate-fade-up">
+          <WeiterLink href="/abnehmcoaching" cmsFeld="fallstudien_abnehm_link">
+            {txt(content, 'fallstudien_abnehm_link', 'So läuft das Abnehmcoaching für Männer ab')}
+          </WeiterLink>
         </div>
 
         {/* CTA — volle Breite wie eine weitere Testimonial-Kachel */}

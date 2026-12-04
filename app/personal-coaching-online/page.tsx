@@ -168,6 +168,7 @@ export default async function PersonalCoachingOnlinePage() {
         label="Echte Ergebnisse"
         headline="Zwei Unternehmer mit vollem Kalender,"
         headlineAccent="komplett online begleitet"
+        weiterLink={{ href: '/abnehmcoaching', vorText: 'Dir geht es vor allem ums Abnehmen?', text: 'Zum Abnehmcoaching für Männer' }}
         faelle={[
           {
             name: 'Robert',
