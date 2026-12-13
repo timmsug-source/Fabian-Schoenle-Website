@@ -22,8 +22,11 @@ export type Werbestrecke = {
   dankePfad: string
   /** Steht in Fabians E-Mail zur Anfrage, damit er die Zielgruppe sieht */
   quelle: string
-  /** Überschrift beider Seiten = Titel des Videos. `gold` wird hervorgehoben, `rest` folgt direkt dahinter. */
-  h1: { gold: string; rest: string }
+  /**
+   * Überschrift beider Seiten = Titel des Videos, als durchgehender Satz.
+   * `gold` wird hervorgehoben, `vor` und `nach` stehen davor und dahinter.
+   */
+  h1: { vor: string; gold: string; nach: string }
   /** Video für /danke. null, solange es noch nicht geschnitten ist. */
   video: string | null
   optIn: {
@@ -114,7 +117,7 @@ const it: Werbestrecke = {
   optInPfad: '/abnehm-guide-it',
   dankePfad: '/danke-it',
   quelle: 'Video-Landingpage ITler (Werbeanzeige)',
-  h1: { gold: 'Hartnäckiges Bauchfett', rest: ': Wie ITler es neben Job und Familie loswerden' },
+  h1: { vor: 'Wie ITler', gold: 'hartnäckiges Bauchfett', nach: 'neben Job und Familie loswerden' },
   video: null,
   optIn: {
     seitentitel: 'Kostenloser Abnehm-Guide für ITler: Bauchfett loswerden – FS Performance Lab',
@@ -178,7 +181,7 @@ const chemie: Werbestrecke = {
   optInPfad: '/abnehm-guide-chemie',
   dankePfad: '/danke-chemie',
   quelle: 'Video-Landingpage Chemie & Pharma (Werbeanzeige)',
-  h1: { gold: 'Hartnäckiges Bauchfett', rest: ': Wie Chemiker und Pharmazeuten es neben Job und Familie loswerden' },
+  h1: { vor: 'Wie Chemiker und Pharmazeuten', gold: 'hartnäckiges Bauchfett', nach: 'neben Job und Familie loswerden' },
   video: null,
   optIn: {
     seitentitel: 'Kostenloser Abnehm-Guide für Chemie & Pharma: Bauchfett loswerden – FS Performance Lab',
@@ -249,7 +252,7 @@ const finanz: Werbestrecke = {
   optInPfad: '/abnehm-guide-finanz',
   dankePfad: '/danke-finanz',
   quelle: 'Video-Landingpage Finanzberater (Werbeanzeige)',
-  h1: { gold: 'Hartnäckiges Bauchfett', rest: ': Wie Finanzberater es neben Job und Familie loswerden' },
+  h1: { vor: 'Wie Finanzberater', gold: 'hartnäckiges Bauchfett', nach: 'neben Job und Familie loswerden' },
   video: null,
   optIn: {
     seitentitel: 'Kostenloser Abnehm-Guide für Finanzberater: Bauchfett loswerden – FS Performance Lab',

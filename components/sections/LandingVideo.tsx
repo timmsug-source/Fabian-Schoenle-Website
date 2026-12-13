@@ -42,9 +42,10 @@ export default function LandingVideo({ src: VIDEO_SRC = null }: { src?: string |
             type="button"
             onClick={() => VIDEO_SRC && setGeladen(true)}
             disabled={!VIDEO_SRC}
-            className="absolute inset-0 w-full h-full flex flex-col items-center justify-end gap-2 md:gap-4 pb-[5%] md:pb-[8%] group"
+            className="absolute inset-0 w-full h-full flex items-center justify-center group"
             aria-label={VIDEO_SRC ? 'Video abspielen' : 'Video folgt in Kürze'}
           >
+            {/* Knopf genau in der Mitte, der Hinweis getrennt am unteren Rand */}
             <span
               className="flex items-center justify-center w-12 h-12 md:w-20 md:h-20 rounded-full transition-transform group-hover:scale-105"
               style={{ background: 'linear-gradient(135deg, #C9A84C, #E8D49A)' }}
@@ -54,7 +55,7 @@ export default function LandingVideo({ src: VIDEO_SRC = null }: { src?: string |
               </svg>
             </span>
             {!VIDEO_SRC && (
-              <span className="font-inter text-[10px] md:text-xs font-semibold uppercase tracking-widest" style={{ color: '#E8D49A' }}>
+              <span className="absolute inset-x-0 bottom-[5%] md:bottom-[7%] text-center font-inter text-[10px] md:text-xs font-semibold uppercase tracking-widest" style={{ color: '#E8D49A' }}>
                 Video folgt in Kürze
               </span>
             )}

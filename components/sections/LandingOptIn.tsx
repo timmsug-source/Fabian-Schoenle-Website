@@ -84,9 +84,10 @@ export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterz
           className="absolute inset-0"
           style={{ background: 'linear-gradient(180deg, rgba(6,14,31,0.12) 0%, rgba(6,14,31,0.18) 55%, rgba(6,14,31,0.55) 100%)' }}
         />
-        {/* Knopf im unteren Drittel statt mittig: Mittig läge er auf Fabians
-            Gesicht. */}
-        <span className="absolute inset-0 flex flex-col items-center justify-end gap-2 md:gap-4 pb-[5%] md:pb-[8%]">
+        {/* Knopf genau in der Mitte, wie man es von Videos kennt. Die
+            Beschriftung steht getrennt davon am unteren Rand, sonst rückte sie
+            den Knopf aus der Mitte. */}
+        <span className="absolute inset-0 flex items-center justify-center">
           <span
             className="flex items-center justify-center w-12 h-12 md:w-20 md:h-20 rounded-full transition-transform group-hover:scale-105"
             style={{ background: 'linear-gradient(135deg, #C9A84C, #E8D49A)', boxShadow: '0 0 30px rgba(201,168,76,0.4)' }}
@@ -95,9 +96,9 @@ export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterz
               <path d="M8 5.5v13l11-6.5z" />
             </svg>
           </span>
-          <span className="font-inter text-[10px] md:text-xs font-semibold uppercase tracking-widest" style={{ color: '#E8D49A' }}>
-            {vorschauLabel}
-          </span>
+        </span>
+        <span className="absolute inset-x-0 bottom-[5%] md:bottom-[7%] px-3 text-center font-inter text-[10px] md:text-xs font-semibold uppercase tracking-widest" style={{ color: '#E8D49A' }}>
+          {vorschauLabel}
         </span>
       </button>
 

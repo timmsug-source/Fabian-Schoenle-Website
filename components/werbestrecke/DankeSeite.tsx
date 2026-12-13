@@ -171,7 +171,7 @@ export default function DankeSeite({ strecke }: { strecke: Werbestrecke }) {
         {/* Überschrift = Titel des Videos, wortgleich auf der Opt-in-Seite,
             mit derselben Hervorhebung an derselben Stelle. */}
         <h1 className="font-barlow font-bold text-[28px] md:text-5xl leading-[1.2] max-w-5xl mx-auto mb-6" style={{ color: '#E6E8EB' }}>
-          <GoldHervorhebung>{h1.gold}</GoldHervorhebung>{h1.rest}
+          {h1.vor} <GoldHervorhebung>{h1.gold}</GoldHervorhebung> {h1.nach}
         </h1>
 
         <p className="font-inter text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10 md:mb-12" style={{ color: '#C6CDD5' }}>
