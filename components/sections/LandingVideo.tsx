@@ -8,15 +8,17 @@ import { useState } from 'react'
  * wird erst nach einem Klick geladen — bei 40 MB und mehr sonst ein spürbarer
  * Datenverbrauch für jeden, der die Seite nur überfliegt.
  *
- * `src` ist noch nicht gesetzt: Das Video für die Werbekampagne kommt später.
- * Sobald es unter public/videos liegt, hier den Pfad eintragen — der Knopf
- * schaltet dann von "kommt in Kürze" auf den Player um.
+ * Jede Zielgruppe hat ihr eigenes Video (`video` in lib/werbestrecke.tsx).
+ * Solange dort null steht, zeigt der Knopf „Video folgt in Kürze“. Sobald die
+ * Datei unter public/videos liegt, dort den Pfad eintragen — der Knopf
+ * schaltet dann auf den Player um.
+ * Die allgemeine Strecke (/danke) übergibt kein Video und zeigt deshalb
+ * ebenfalls „Video folgt in Kürze“.
  */
-const VIDEO_SRC: string | null = null
 // Standbild aus vsl.mp4 in voller Auflösung, dasselbe wie auf /kostenloses-video
 const POSTER_SRC = '/images/lp-video-setup.jpg'
 
-export default function LandingVideo() {
+export default function LandingVideo({ src: VIDEO_SRC = null }: { src?: string | null }) {
   const [geladen, setGeladen] = useState(false)
 
   return (

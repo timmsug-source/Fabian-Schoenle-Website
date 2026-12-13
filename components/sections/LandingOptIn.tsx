@@ -24,10 +24,12 @@ type LandingOptInProps = {
   bildAlt: string
   knopfLabel: string
   knopfUnterzeile: string
+  /** Kleine Zeile unter dem Abspielknopf der Vorschau, z. B. „Kostenloser Abnehm-Guide · ca. 15 Min.“ */
+  vorschauLabel?: string
   formular: KontaktFormularProps
 }
 
-export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterzeile, formular }: LandingOptInProps) {
+export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterzeile, vorschauLabel = 'Video ansehen', formular }: LandingOptInProps) {
   const [offen, setOffen] = useState(false)
   const kasten = useRef<HTMLDivElement>(null)
   const knopf = useRef<HTMLButtonElement>(null)
@@ -94,7 +96,7 @@ export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterz
             </svg>
           </span>
           <span className="font-inter text-[10px] md:text-xs font-semibold uppercase tracking-widest" style={{ color: '#E8D49A' }}>
-            Video ansehen
+            {vorschauLabel}
           </span>
         </span>
       </button>

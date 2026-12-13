@@ -11,9 +11,13 @@ import ConsentBanner from '@/components/consent/ConsentBanner'
 import Analytics from '@/components/consent/Analytics'
 import MetaPixel from '@/components/consent/MetaPixel'
 import NurAufSeiten from '@/components/layout/NurAufSeiten'
+import { WERBESEITEN_PFADE } from '@/lib/werbestrecke'
 
-/** Landingpages aus bezahlter Werbung laufen ohne Navigation. */
-const OHNE_NAVIGATION = ['/danke', '/kostenloses-video']
+/**
+ * Werbeseiten laufen ohne Navigation: die allgemeine Strecke und die Seiten je
+ * Zielgruppe aus lib/werbestrecke.tsx.
+ */
+const OHNE_NAVIGATION = ['/kostenloses-video', '/danke', ...WERBESEITEN_PFADE]
 
 const inter = Inter({
   subsets: ['latin'],
