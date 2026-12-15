@@ -2,7 +2,7 @@ type Vorteil = { titel: string; text: string }
 type Vertrauen = { titel: string; text: string }
 
 const VORTEILE: Vorteil[] = [
-  { titel: 'Datenbasiert', text: 'Über 50 Blut- und DNA-Marker zeigen, welche Hebel bei dir zählen.' },
+  { titel: 'Datenbasiert', text: 'Über 50 Blutwerte zeigen, welche Hebel bei dir zählen.' },
   { titel: 'Passt in deinen Kalender', text: 'Ohne Anfahrt, ohne feste Termine, auch auf Reisen.' },
   { titel: 'Feedback, wann immer nötig', text: 'Regelmäßige Feedbackschleifen mit mir persönlich.' },
 ]

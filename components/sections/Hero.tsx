@@ -9,7 +9,7 @@ import ErgebnisStreifen from '@/components/ui/ErgebnisStreifen'
 const bullets = [
   {
     headline: 'Datenbasierte Strategie',
-    body: 'Über 50 Blut- und DNA-Marker zeigen, welche 3 bis 4 Hebel bei dir wirklich zählen. Kein Rätselraten.',
+    body: 'Über 50 Blutwerte zeigen, welche 3 bis 4 Hebel bei dir wirklich zählen. Kein Rätselraten.',
   },
   {
     headline: 'Körperliche und mentale Bestform',
@@ -94,7 +94,7 @@ export default function Hero({ content = {} }: { content?: Record<string, string
             className="font-inter text-lg md:text-xl leading-relaxed max-w-5xl mx-auto"
             style={{ color: '#AEB5BE' }}
             cms="hero_subtitle"
-            html={txt(content, 'hero_subtitle', 'Datenbasierter Ansatz auf Basis deiner Blut- und DNA-Werte. In 4 Monaten zu stabiler Energie, einem klaren Kopf und durchschnittlich 12 kg weniger Körpergewicht – ohne Job, Familie oder Freunde hintenanzustellen.')}
+            html={txt(content, 'hero_subtitle', 'Datenbasierter Ansatz auf Basis deiner Blutwerte. In 4 Monaten zu stabiler Energie, einem klaren Kopf und durchschnittlich 12 kg weniger Körpergewicht – ohne Job, Familie oder Freunde hintenanzustellen.')}
           />
         </div>
 

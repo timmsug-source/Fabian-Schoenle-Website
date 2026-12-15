@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     default: `High Performance Coaching für Männer ab 30 | ${SITE_NAME}`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: 'Datenbasiertes Performance Coaching — basierend auf DNA- und Blutanalyse. Für Männer, die körperlich und mental auf Maximum performen wollen.',
+  description: 'Datenbasiertes Performance Coaching — basierend auf deiner Blutanalyse. Für Männer, die körperlich und mental auf Maximum performen wollen.',
   metadataBase: new URL('https://fabianschoenle.de'),
   icons: {
     icon: '/favicon.ico',

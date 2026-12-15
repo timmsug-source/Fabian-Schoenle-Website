@@ -26,7 +26,7 @@ export const metadata: Metadata = buildMetadata({
   // kürzer — "Fabian Schönle" steht so auch im Kopf der Seite.
   title: 'High Performance Coaching für Männer ab 30 | Fabian Schönle',
   description:
-    'High Performance Coaching auf Basis deiner DNA- und Blutwerte. Für leistungsorientierte Männer, die körperlich und mental wieder performen wollen.',
+    'High Performance Coaching auf Basis deiner Blutwerte. Für leistungsorientierte Männer, die körperlich und mental wieder performen wollen.',
 })
 
 export default async function HomePage() {

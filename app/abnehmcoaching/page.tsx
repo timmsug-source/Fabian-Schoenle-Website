@@ -15,7 +15,7 @@ import VideoTestimonials from '@/components/sections/VideoTestimonials'
 export const metadata: Metadata = buildMetadata({
   title: 'Abnehmcoaching für Männer ab 30 | FS Performance Lab',
   description:
-    'Abnehmcoaching für Männer ab 30: Bauchfett loswerden auf Basis deiner Blut- und DNA-Werte statt mit der nächsten Diät. Online begleitet, Erstgespräch kostenlos.',
+    'Abnehmcoaching für Männer ab 30: Bauchfett loswerden auf Basis deiner Blutwerte statt mit der nächsten Diät. Online begleitet, Erstgespräch kostenlos.',
   slug: 'abnehmcoaching',
 })
 
@@ -41,9 +41,9 @@ const faqItems = [
       'Nein, es gibt keine Verbotsliste. Der Plan baut auf dem auf, was du gern isst und realistisch umsetzen kannst, auch im Restaurant und auf Geschäftsreisen. Verzicht hält selten länger als ein paar Wochen, Struktur schon.',
   },
   {
-    question: 'Wozu brauche ich die Blut- und DNA-Analyse?',
+    question: 'Wozu brauche ich die Blutanalyse?',
     answer:
-      'Sie zeigt, was dein Körper gerade macht: Hormonstatus, Blutzucker, Entzündungswerte und Nährstoffe. Damit arbeiten wir an den Ursachen statt zu raten. Die Analysen macht ein externes Partnerlabor, der Test kommt zu dir nach Hause. Ich bin Chemiker, kein Arzt, und stelle keine Diagnosen.',
+      'Sie zeigt, was dein Körper gerade macht: Hormonstatus, Blutzucker, Entzündungswerte und Nährstoffe. Damit arbeiten wir an den Ursachen statt zu raten. Die Analyse macht ein externes Partnerlabor, der Test kommt zu dir nach Hause. Ich bin Chemiker, kein Arzt, und stelle keine Diagnosen.',
   },
   {
     question: 'Wie viel Zeit kostet mich das im Alltag?',
@@ -75,7 +75,7 @@ export default function AbnehmcoachingPage() {
       <BildHero
         headline="Abnehmcoaching für Männer ab 30."
         headlineAccent="Das Problem war nie deine Disziplin."
-        subheadline="Du hast alles versucht, aber das Bauchfett bleibt? Dann liegt es nicht an deinem Willen, sondern an einem Stoffwechsel, der falsch eingestellt ist. Im Abnehmcoaching finden wir anhand deiner Blut- und DNA-Werte heraus, woran es bei dir hakt, und stellen es in 16 Wochen neu ein."
+        subheadline="Du hast alles versucht, aber das Bauchfett bleibt? Dann liegt es nicht an deinem Willen, sondern an einem Stoffwechsel, der falsch eingestellt ist. Im Abnehmcoaching finden wir anhand deiner Blutwerte heraus, woran es bei dir hakt, und stellen es in 16 Wochen neu ein."
         bewertung="Ø 4,9 / 5 aus echten Rezensionen"
         bildSrc="/images/FS-Bild-Über-Fabian.webp"
         bildAlt="Fabian Schönle, Performance Coach"
@@ -199,7 +199,7 @@ export default function AbnehmcoachingPage() {
         spalteStandard="Standard-Abnehmcoaching"
         spalteFs="FS Performance Lab"
         rows={[
-          { criterion: 'Ausgangspunkt', standard: 'Kalorienrechner und Fragebogen', fsPerformance: 'Blut- und DNA-Analyse aus dem Labor' },
+          { criterion: 'Ausgangspunkt', standard: 'Kalorienrechner und Fragebogen', fsPerformance: 'Blutanalyse aus dem Labor' },
           { criterion: 'Plan', standard: 'Ernährungsplan von der Stange', fsPerformance: 'Strategie nach deinen Werten' },
           { criterion: 'Alltag', standard: 'Setzt freie Zeit und feste Abläufe voraus', fsPerformance: 'Richtet sich nach Job, Familie und Reisen' },
           { criterion: 'Training', standard: 'Standardplan, oft fünf Einheiten pro Woche', fsPerformance: 'Routine, die in deine Woche passt' },

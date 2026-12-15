@@ -151,21 +151,21 @@ const haltung = [
 const kennzahlen = [
   { icon: IconGruender,    wert: '30+',   text: 'Personen begleitet' },
   { icon: IconPerformance, wert: '10+',   text: 'Jahre Erfahrung' },
-  { icon: IconChemie,      wert: '50+',   text: 'Blut- und DNA-Marker' },
+  { icon: IconChemie,      wert: '50+',   text: 'Blutwerte' },
   { icon: IconTriathlet,   wert: '4,9/5', text: 'durchschnittliche Bewertung' },
 ]
 
 /* --- Sektion 4: Mein Ansatz --- */
 
 /** Was in der Analyse gemessen wird. */
-const messwerte = ['Hormonstatus', 'Mikronährstoffe', 'Entzündungsmarker', 'Genetische Veranlagung']
+const messwerte = ['Hormonstatus', 'Mikronährstoffe', 'Entzündungsmarker', 'Blutzucker']
 
 /** Die drei Schritte, nebeneinander durch feine Linien getrennt. */
 const ablauf = [
   {
     nr: '01',
     titel: 'Daten sammeln',
-    text: 'Über 50 Blut- und DNA-Marker, weit über den Standard hinaus: Hormonstatus, Mikronährstoffe, Entzündungswerte und deine genetische Veranlagung.',
+    text: 'Über 50 Blutwerte, weit über den Standard hinaus: Hormonstatus, Mikronährstoffe, Entzündungswerte und Blutzucker.',
   },
   {
     nr: '02',
@@ -518,7 +518,7 @@ export default function UeberMichPage() {
           {/* Kernsatz */}
           <div className="mt-16 md:mt-20 animate-fade-up" style={{ animationDelay: '200ms' }}>
             <ZitatModul
-              zitat="Wir nutzen individuelle DNA- und Blutwerte, um die drei bis vier Hebel zu identifizieren, die bei dir wirklich einen Unterschied machen – und bauen daraus eine nachhaltige Strategie, die zu deinem Terminkalender passt."
+              zitat="Wir nutzen deine individuellen Blutwerte, um die drei bis vier Hebel zu identifizieren, die bei dir wirklich einen Unterschied machen – und bauen daraus eine nachhaltige Strategie, die zu deinem Terminkalender passt."
               autor="Fabian Schönle"
               rolle="Performance Coach · M.Sc. Chemie"
               patternId="methode-zitat-grid"

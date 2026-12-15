@@ -45,7 +45,7 @@ function Kopfzeilen({ zeilen }: { zeilen: string[] }) {
 
 /** Standardzeilen. Greifen nur, solange das CMS nichts liefert. */
 const rows: Zeile[] = [
-  { feature: 'Individuelle DNA-/Bluttests',             fs: true,  generic: false, online: false, selbst: false },
+  { feature: 'Individuelle Bluttests',                  fs: true,  generic: false, online: false, selbst: false },
   { feature: 'Datenbasierte Strategie',                 fs: true,  generic: false, online: false, selbst: false },
   { feature: 'Kontinuierliche Strategieoptimierung',    fs: true,  generic: false, online: false, selbst: true  },
   { feature: 'Individuelle Ernährungsstrategie',        fs: true,  generic: false, online: false, selbst: false },

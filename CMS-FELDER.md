@@ -57,8 +57,6 @@ Fallback (aktueller Text) — es geht also nichts kaputt.
 | Lösung | `loesung_intro` | Intro | Ich analysiere, was deinen Körper gerade limitiert. Und stelle dann genau die Hebel ein, die wirklich einen Unterschied machen. |
 | Lösung | `loesung_pillar1_headline` | Karte 1 Titel | Blutanalyse |
 | Lösung | `loesung_pillar1_body` | Karte 1 Text | Wir schauen rein, was wirklich passiert — Hormonstatus, Mikronährstoffe, Entzündungsmarker. Keine Vermutungen, sondern Fakten. |
-| Lösung | `loesung_pillar2_headline` | Karte 2 Titel | DNA-Analyse |
-| Lösung | `loesung_pillar2_body` | Karte 2 Text | Deine Genetik bestimmt, wie dein Körper auf Ernährung, Training und Stress reagiert. Wir nutzen das als Grundlage — nicht als Ausrede. |
 | Lösung | `loesung_pillar3_headline` | Karte 3 Titel | Ernährung |
 | Lösung | `loesung_pillar3_body` | Karte 3 Text | Kein Verbotskatalog. Kein Kalorienrechner. Sondern ein Ernährungsansatz, der auf deinen Stoffwechsel, deinen Alltag und deine Ziele abgestimmt ist. |
 | Lösung | `loesung_pillar4_headline` | Karte 4 Titel | Training |

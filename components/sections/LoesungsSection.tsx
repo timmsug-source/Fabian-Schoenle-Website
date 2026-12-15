@@ -6,6 +6,12 @@ import Image from 'next/image'
 import { Rich } from '@/components/Rich'
 
 type Pillar = {
+  /**
+   * Feste Nummer für die CMS-Felder loesung_pillarN_headline / _body. Bleibt
+   * gleich, auch wenn Karten wegfallen — sonst rutschten die CMS-Texte auf die
+   * falsche Karte. Nr. 2 war die DNA-Analyse (Dez. 2026 entfernt).
+   */
+  nr: number
   icon: React.ReactNode
   headline: string
   body: string
@@ -20,6 +26,7 @@ type Pillar = {
 
 const pillars: Pillar[] = [
   {
+    nr: 1,
     icon: (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="lg0" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#C9A84C"/><stop offset="100%" stopColor="#E8D49A"/></linearGradient></defs>
@@ -33,19 +40,7 @@ const pillars: Pillar[] = [
     body: 'Wir schauen rein, was wirklich passiert — Hormonstatus, Mikronährstoffe, Entzündungsmarker. Keine Vermutungen, sondern Fakten.',
   },
   {
-    icon: (
-      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#C9A84C"/><stop offset="100%" stopColor="#E8D49A"/></linearGradient></defs>
-        {/* DNA-Helix */}
-        <path d="M12 4 C16 8 20 10 24 8 C20 12 16 14 12 12 C16 16 20 18 24 16 C20 20 16 22 12 20 C16 24 20 26 24 24 C20 28 16 30 12 28" stroke="url(#lg1)" strokeWidth="3.5" strokeLinecap="round"/>
-        <path d="M24 4 C20 8 16 10 12 8 C16 12 20 14 24 12 C20 16 16 18 12 16 C16 20 20 22 24 20 C20 24 16 26 12 24 C16 28 20 30 24 28" stroke="url(#lg1)" strokeWidth="3.5" strokeLinecap="round"/>
-      </svg>
-    ),
-    headline: 'DNA-Analyse',
-    animation: '/animations/1-dna-analyse.html',
-    body: 'Deine Genetik bestimmt, wie dein Körper auf Ernährung, Training und Stress reagiert. Wir nutzen das als Grundlage — nicht als Ausrede.',
-  },
-  {
+    nr: 3,
     icon: (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#C9A84C"/><stop offset="100%" stopColor="#E8D49A"/></linearGradient></defs>
@@ -62,6 +57,7 @@ const pillars: Pillar[] = [
     body: 'Kein Verbotskatalog. Kein Kalorienrechner. Sondern ein Ernährungsansatz, der auf deinen Stoffwechsel, deinen Alltag und deine Ziele abgestimmt ist.',
   },
   {
+    nr: 4,
     icon: (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="lg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#C9A84C"/><stop offset="100%" stopColor="#E8D49A"/></linearGradient></defs>
@@ -78,6 +74,7 @@ const pillars: Pillar[] = [
     body: 'Wie viel, wie oft, welche Reize — abgestimmt auf dein Hormonsystem und deine Regenerationsfähigkeit. Nicht mehr als nötig, aber genau das Richtige.',
   },
   {
+    nr: 5,
     icon: (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="lg4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#C9A84C"/><stop offset="100%" stopColor="#E8D49A"/></linearGradient></defs>
@@ -93,6 +90,7 @@ const pillars: Pillar[] = [
     body: 'Schlechter Schlaf sabotiert alles andere. Wir identifizieren, was deine Regeneration blockiert — und beheben es systematisch.',
   },
   {
+    nr: 6,
     icon: (
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="lg5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#C9A84C"/><stop offset="100%" stopColor="#E8D49A"/></linearGradient></defs>
@@ -110,6 +108,18 @@ const pillars: Pillar[] = [
     body: 'Über eine App verfolgen wir kontinuierlich deine wichtigsten Parameter. Was funktioniert, wird verstärkt. Was nicht funktioniert, wird angepasst.',
   },
 ]
+
+/**
+ * Rückt die Karten einer unvollständigen letzten Reihe in die Mitte.
+ * 3er-Raster: Bleiben 2 übrig, startet die vorletzte Karte in Spur 2.
+ * 2er-Raster: Bleibt 1 übrig, startet die letzte Karte in Spur 2.
+ */
+function mittigeKarte(i: number, anzahl: number): string {
+  const klassen: string[] = []
+  if (anzahl % 3 === 2 && i === anzahl - 2) klassen.push('lg:col-start-2')
+  if (anzahl % 2 === 1 && i === anzahl - 1) klassen.push('sm:col-start-2', 'lg:col-start-auto')
+  return klassen.join(' ')
+}
 
 export default function LoesungsSection({ content = {} }: { content?: Record<string, string> }) {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -255,12 +265,14 @@ export default function LoesungsSection({ content = {} }: { content?: Record<str
           <Rich as="p" className="font-inter text-lg md:text-xl leading-relaxed max-w-3xl mx-auto" style={{ color: '#A6B0BA' }} cms="loesung_intro" html={txt(content, 'loesung_intro', 'Ich analysiere, was deinen Körper gerade limitiert. Und stelle dann genau die Hebel ein, die wirklich einen Unterschied machen.')} />
         </div>
 
-        {/* 3-Spalten-Raster (2 Reihen) — Grafik oben, Text unten */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr mb-16">
+        {/* Raster mit 3 Karten pro Reihe (Tablet: 2) — Grafik oben, Text unten.
+            Halbe Spalten (6 bzw. 4 Spuren, jede Karte belegt 2), damit eine
+            unvollständige letzte Reihe mittig stehen kann statt mit Loch. */}
+        <div className="grid grid-cols-1 sm:grid-cols-4 lg:grid-cols-6 gap-6 auto-rows-fr mb-16">
           {pillars.map((pillar, i) => (
             <div
-              key={i}
-              className="symptom-card h-full flex flex-col rounded-2xl overflow-hidden animate-fade-up"
+              key={pillar.nr}
+              className={`symptom-card h-full flex flex-col rounded-2xl overflow-hidden animate-fade-up sm:col-span-2 ${mittigeKarte(i, pillars.length)}`}
               style={{
                 background: 'linear-gradient(135deg, #0D1829 0%, #0B1525 100%)',
                 animationDelay: `${i * 60}ms`,
@@ -312,9 +324,9 @@ export default function LoesungsSection({ content = {} }: { content?: Record<str
               <div className="flex flex-1 flex-col justify-center gap-2 px-6 py-5">
                 <div className="flex items-center gap-3">
                   <span className="flex-shrink-0">{pillar.icon}</span>
-                  <h3 {...cms(`loesung_pillar${i + 1}_headline`)} className="font-barlow font-bold text-xl md:text-2xl" style={{ color: '#E6E8EB' }}>{txt(content, `loesung_pillar${i + 1}_headline`, pillar.headline)}</h3>
+                  <h3 {...cms(`loesung_pillar${pillar.nr}_headline`)} className="font-barlow font-bold text-xl md:text-2xl" style={{ color: '#E6E8EB' }}>{txt(content, `loesung_pillar${pillar.nr}_headline`, pillar.headline)}</h3>
                 </div>
-                <Rich as="p" className="font-inter text-sm md:text-base leading-relaxed" style={{ color: '#98A4B1' }} cms={`loesung_pillar${i + 1}_body`} html={txt(content, `loesung_pillar${i + 1}_body`, pillar.body)} />
+                <Rich as="p" className="font-inter text-sm md:text-base leading-relaxed" style={{ color: '#98A4B1' }} cms={`loesung_pillar${pillar.nr}_body`} html={txt(content, `loesung_pillar${pillar.nr}_body`, pillar.body)} />
               </div>
             </div>
           ))}

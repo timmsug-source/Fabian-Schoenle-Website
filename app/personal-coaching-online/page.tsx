@@ -24,7 +24,7 @@ export const revalidate = 60
 export const metadata: Metadata = buildMetadata({
   title: 'Personal Coaching online für Männer ab 30 | FS Performance Lab',
   description:
-    'Datenbasiertes Personal Coaching online — DNA-Analyse, Blutbild, individueller Plan. Ort spielt keine Rolle. Ergebnisse schon.',
+    'Datenbasiertes Personal Coaching online — Blutanalyse, individueller Plan, persönliche Begleitung. Ort spielt keine Rolle. Ergebnisse schon.',
   slug: 'personal-coaching-online',
 })
 
@@ -32,7 +32,7 @@ const faqItems = [
   {
     question: 'Wie funktioniert Personal Coaching online?',
     answer:
-      'Wir starten mit einem Video-Call, in dem ich mir deine Ausgangslage ansehe. Das Blutbild läuft über ein Partnerlabor mit Heimversand, den DNA-Test bekommst du ebenfalls nach Hause — du musst dafür nirgends hin. Aus beidem baue ich deinen Plan, den du in der Coaching-App findest: Ernährung, Training, Schlaf und die Werte, die wir im Blick behalten. Danach läuft die Begleitung über wöchentliche Check-Ins und mein Video dazu. Alles, was vor Ort passieren würde, passiert hier per Call und App — bis auf den Händedruck.',
+      'Wir starten mit einem Video-Call, in dem ich mir deine Ausgangslage ansehe. Das Blutbild läuft über ein Partnerlabor mit Heimversand — du musst dafür nirgends hin. Daraus baue ich deinen Plan, den du in der Coaching-App findest: Ernährung, Training, Schlaf und die Werte, die wir im Blick behalten. Danach läuft die Begleitung über wöchentliche Check-Ins und mein Video dazu. Alles, was vor Ort passieren würde, passiert hier per Call und App — bis auf den Händedruck.',
   },
   {
     question: 'Habe ich regelmäßigen Kontakt mit dir?',
@@ -62,7 +62,7 @@ export default async function PersonalCoachingOnlinePage() {
         label="Online-Personal-Coaching"
         headline="Personal-Coaching-Online für Unternehmer,"
         headlineAccent="die keine Zeit fürs Studio haben."
-        subheadline="Online-Personal-Coaching auf Basis deiner Blut- und DNA-Werte. In 4 Monaten zu stabiler Energie und durchschnittlich 12 kg weniger Körpergewicht, ohne Anfahrt und ohne feste Termine."
+        subheadline="Online-Personal-Coaching auf Basis deiner Blutwerte. In 4 Monaten zu stabiler Energie und durchschnittlich 12 kg weniger Körpergewicht, ohne Anfahrt und ohne feste Termine."
         ctaLabel="Performance-Analyse buchen"
         ctaNote="Kostenlos · 20 Minuten · online mit mir persönlich"
         imageSrc="/images/Fabian-Schoenle-Blick-Kamera.webp"
@@ -97,12 +97,6 @@ export default async function PersonalCoachingOnlinePage() {
             headline: 'Blutanalyse',
             body:
               'Wir schauen auf deine aktuelle Versorgung: Hormonstatus, Mikronährstoffe und Entzündungsmarker.',
-          },
-          {
-            icon: 'dna',
-            headline: 'DNA-Analyse',
-            body:
-              'Wir schauen auf deine genetische Ausgangslage und sehen dadurch, welche Veranlagung dein Körper für Stress, Training und bestimmte Ernährungsmuster hat.',
           },
           {
             icon: 'ernaehrung',

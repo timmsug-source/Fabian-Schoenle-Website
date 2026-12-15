@@ -26,12 +26,12 @@ const faqItems = [
   {
     question: 'Findet die Ernährungsberatung in Frankfurt vor Ort statt?',
     answer:
-      'Die Zusammenarbeit läuft komplett online — Erstgespräch, Auswertung und laufende Betreuung. Für dich heißt das: kein Anfahrtsweg und kein fester Termin vor Ort. Weil der Ansatz auf deinen Blut- und DNA-Werten basiert, spielt der Ort ohnehin keine Rolle.',
+      'Die Zusammenarbeit läuft komplett online — Erstgespräch, Auswertung und laufende Betreuung. Für dich heißt das: kein Anfahrtsweg und kein fester Termin vor Ort. Weil der Ansatz auf deinen Blutwerten basiert, spielt der Ort ohnehin keine Rolle.',
   },
   {
     question: 'Übernimmt die Krankenkasse die Kosten?',
     answer:
-      'Nein. Ich habe keine Kassenzulassung, die Kosten werden also weder von der AOK noch von einer anderen gesetzlichen Kasse erstattet. Der Grund: Bezuschusst werden nur standardisierte Beratungskonzepte nach § 20 SGB V. Mein Ansatz basiert auf deinen individuellen Blut- und DNA-Werten und passt bewusst nicht in dieses Raster. Wenn dir eine Abrechnung über die Kasse wichtig ist, bist du bei einer zertifizierten Ernährungsfachkraft mit Kassenzulassung besser aufgehoben.',
+      'Nein. Ich habe keine Kassenzulassung, die Kosten werden also weder von der AOK noch von einer anderen gesetzlichen Kasse erstattet. Der Grund: Bezuschusst werden nur standardisierte Beratungskonzepte nach § 20 SGB V. Mein Ansatz basiert auf deinen individuellen Blutwerten und passt bewusst nicht in dieses Raster. Wenn dir eine Abrechnung über die Kasse wichtig ist, bist du bei einer zertifizierten Ernährungsfachkraft mit Kassenzulassung besser aufgehoben.',
   },
   {
     question: 'Wie unterscheidet sich datenbasierte Ernährungsberatung von klassischer?',
@@ -46,7 +46,7 @@ const faqItems = [
   {
     question: 'Wie läuft die Zusammenarbeit ab?',
     answer:
-      'Nach dem kostenlosen Erstgespräch folgt die Blut- und DNA-Analyse. Auf Basis der Auswertung erhältst du dein individuelles Protokoll — das wir laufend an deine Werte anpassen.',
+      'Nach dem kostenlosen Erstgespräch folgt die Blutanalyse. Auf Basis der Auswertung erhältst du dein individuelles Protokoll — das wir laufend an deine Werte anpassen.',
   },
   {
     question: 'Was kostet die Ernährungsberatung in Frankfurt?',
@@ -81,7 +81,7 @@ export default function ErnaehrungsberatungFrankfurtPage() {
         label="Ernährungsberatung Frankfurt"
         headline="Ernährungsberatung in Frankfurt für"
         headlineAccent="leistungsorientierte Menschen"
-        subheadline="Ohne Raten und Verzicht in Bestform – auf Basis individueller DNA- und Blutwerte."
+        subheadline="Ohne Raten und Verzicht in Bestform – auf Basis deiner individuellen Blutwerte."
         ctaLabel="Performance-Analyse sichern"
         ctaNote="Call mit mir persönlich · 20 Minuten · unverbindlich"
         imageSrc="/images/IMG_1550-hero.jpg"
@@ -124,7 +124,7 @@ export default function ErnaehrungsberatungFrankfurtPage() {
         videoBody="Testosteron beeinflusst mehr als Muskelaufbau: Antrieb, Konzentration, Schlaf und die Fettverteilung hängen mit daran. Ich erkläre dir, welche Rolle es wirklich spielt – und welche Hebel du selbst in der Hand hast."
         videoPoints={[
           'Welche Faktoren im Alltag deinen Hormonhaushalt beeinflussen',
-          'Was deine Blut- und DNA-Werte darüber verraten',
+          'Was deine Blutwerte darüber verraten',
           'Wie daraus eine Strategie wird, die zu deinem Alltag passt',
         ]}
       />
@@ -142,7 +142,7 @@ export default function ErnaehrungsberatungFrankfurtPage() {
           {
             number: '01',
             headline: 'Datenbasierte Anamnese',
-            body: 'Individuelle DNA- und Blutwerte helfen uns zu verstehen, wie deine aktuelle Situation wirklich aussieht.',
+            body: 'Deine individuellen Blutwerte helfen uns zu verstehen, wie deine aktuelle Situation wirklich aussieht.',
           },
           {
             number: '02',
@@ -293,7 +293,7 @@ export default function ErnaehrungsberatungFrankfurtPage() {
           selbst: ['KI-Tools'],
         }}
         zeilen={[
-          { feature: 'Individuelle DNA-/Bluttests',      fs: true, generic: false, online: false, selbst: false },
+          { feature: 'Individuelle Bluttests',           fs: true, generic: false, online: false, selbst: false },
           { feature: 'Individuelle Strategie',           fs: true, generic: true,  online: false, selbst: true  },
           { feature: 'Ganzheitlicher Ansatz',            fs: true, generic: false, online: false, selbst: false },
           { feature: 'Alltagsoptimiert',                 fs: true, generic: false, online: true,  selbst: true  },

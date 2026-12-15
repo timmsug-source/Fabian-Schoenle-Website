@@ -121,7 +121,7 @@ const bullets = [
   {
     icon: <IconKolben />,
     headline: 'Datenbasiert',
-    body: 'Über 50 Blut- und DNA-Marker zeigen, welche drei bis vier Hebel bei dir wirklich zählen. Kein Rätselraten.',
+    body: 'Über 50 Blutwerte zeigen, welche drei bis vier Hebel bei dir wirklich zählen. Kein Rätselraten.',
   },
   {
     icon: <IconCalendar />,
@@ -192,7 +192,7 @@ export default function LocalHero({
   label = 'Ernährungsberatung Frankfurt',
   headline = 'Ernährungsberatung in Frankfurt für',
   headlineAccent = 'Selbstständige & Unternehmer',
-  subheadline = 'Datenbasiert wieder in Bestform – auf Basis deiner Blut- und DNA-Werte. Ohne Verbotskatalog und ohne das Gefühl, auf Diät zu sein.',
+  subheadline = 'Datenbasiert wieder in Bestform – auf Basis deiner Blutwerte. Ohne Verbotskatalog und ohne das Gefühl, auf Diät zu sein.',
   ctaLabel = 'Performance-Analyse sichern',
   ctaNote = 'Call mit mir persönlich · 20 Minuten · unverbindlich',
   imageSrc = '/images/vsl-poster.jpg',

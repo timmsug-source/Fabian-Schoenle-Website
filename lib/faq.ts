@@ -11,7 +11,7 @@ export type FaqEintrag = { frage: string; antwort: string }
 export const FAQS: FaqEintrag[] = [
   {
     frage: 'Ich habe schon vieles probiert — warum sollte das hier anders sein?',
-    antwort: 'Weil wir nicht raten. Bevor wir irgendetwas verändern, analysieren wir über Blut- und DNA-Werte, was dein System gerade wirklich limitiert. Kein generischer Plan, der für den Durchschnitt gemacht wurde — sondern eine Strategie, die auf deine Biologie abgestimmt ist. Das ist der Unterschied.',
+    antwort: 'Weil wir nicht raten. Bevor wir irgendetwas verändern, analysieren wir über deine Blutwerte, was dein System gerade wirklich limitiert. Kein generischer Plan, der für den Durchschnitt gemacht wurde — sondern eine Strategie, die auf deine Biologie abgestimmt ist. Das ist der Unterschied.',
   },
   {
     frage: 'Ich habe kaum Zeit. Funktioniert das trotzdem?',

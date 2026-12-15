@@ -15,7 +15,7 @@ export default function OrganizationSchema() {
     logo: `${SITE_URL}/images/apple-touch-icon-180x180.png`,
     image: `${SITE_URL}/opengraph-image`,
     description:
-      'Datenbasiertes Performance Coaching auf Basis von Blut- und DNA-Analyse — für Männer ab 30 mit hoher beruflicher Belastung.',
+      'Datenbasiertes Performance Coaching auf Basis deiner Blutanalyse — für Männer ab 30 mit hoher beruflicher Belastung.',
     // Ohne eigene url: Derselbe Knoten (#person) steht vollständig im
     // PersonSchema daneben, dort mit der Startseite als url. Zwei verschiedene
     // Werte für dieselbe @id sind ein Widerspruch, den Validatoren anmerken.

@@ -79,7 +79,7 @@ const fallstudien: Fallstudie[] = [
     bild: '/images/19d177bf-4006-4bc2-8fb4-b7e6f8c9719e.jpg',
     problem: 'Axel hat in den letzten 3 Jahren eine Firma aufgebaut. Sein Körper ist dabei auf der Strecke geblieben: <strong>Schlafprobleme, ständige Stimmungsschwankungen</strong> — und trotz regelmäßigem Training kein sichtbarer Fortschritt.',
     ziel: 'Er will verstehen, <strong>warum sein Körper nicht mehr reagiert</strong>. Und er will konkrete Ergebnisse — kein weiteres Ausprobieren, keine Diäten, kein Rätselraten.',
-    loesung: 'Die DNA-Analyse zeigte, dass Axel <strong>genetisch bedingt stark auf Blutzuckerschwankungen reagiert</strong>. Gleichzeitig lag sein Testosteron im unteren Normbereich. Mit gezielter Anpassung hat der Körper wieder reagiert.',
+    loesung: 'Die Blutanalyse zeigte, dass Axel <strong>stark auf Blutzuckerschwankungen reagiert</strong>. Gleichzeitig lag sein Testosteron im unteren Normbereich. Mit gezielter Anpassung hat der Körper wieder reagiert.',
     vorher: { gewicht: '91 kg', punkte: ['Training ohne Fortschritt seit 18 Monaten', 'Stimmung und Antrieb stark schwankend', 'Schlechte Schlafqualität, morgens nicht erholt'] },
     nachher: { gewicht: '80 kg', punkte: ['Sichtbarer Muskelaufbau und Fettverlust', 'Stabiler Antrieb und bessere Stimmung', 'Tiefer Schlaf — morgens ausgeruht'] },
   },
