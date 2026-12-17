@@ -18,7 +18,7 @@ import type { LandingFallstudie } from '@/components/sections/LandingFallstudien
 export type Werbestrecke = {
   /** Pfad der Opt-in-Seite, z. B. /abnehm-guide-it */
   optInPfad: string
-  /** Pfad der Danke-Seite, auf die das Formular führt */
+  /** Pfad der Video-Seite (früher „Danke-Seite“), auf die das Formular führt */
   dankePfad: string
   /** Steht in Fabians E-Mail zur Anfrage, damit er die Zielgruppe sieht */
   quelle: string
@@ -115,7 +115,7 @@ const HEBEL = <>Du gehst mit <strong>den ein, zwei Hebeln</strong> raus, mit den
 
 const it: Werbestrecke = {
   optInPfad: '/abnehm-guide-it',
-  dankePfad: '/danke-it',
+  dankePfad: '/abnehm-guide-it/video',
   quelle: 'Video-Landingpage ITler (Werbeanzeige)',
   h1: { vor: 'Wie ITler', gold: 'hartnäckiges Bauchfett', nach: 'neben Job und Familie loswerden' },
   video: null,
@@ -179,7 +179,7 @@ const it: Werbestrecke = {
 
 const chemie: Werbestrecke = {
   optInPfad: '/abnehm-guide-chemie',
-  dankePfad: '/danke-chemie',
+  dankePfad: '/abnehm-guide-chemie/video',
   quelle: 'Video-Landingpage Chemie & Pharma (Werbeanzeige)',
   h1: { vor: 'Wie Chemiker und Pharmazeuten', gold: 'hartnäckiges Bauchfett', nach: 'neben Job und Familie loswerden' },
   video: null,
@@ -250,7 +250,7 @@ const chemie: Werbestrecke = {
 
 const finanz: Werbestrecke = {
   optInPfad: '/abnehm-guide-finanz',
-  dankePfad: '/danke-finanz',
+  dankePfad: '/abnehm-guide-finanz/video',
   quelle: 'Video-Landingpage Finanzberater (Werbeanzeige)',
   h1: { vor: 'Wie Finanzberater', gold: 'hartnäckiges Bauchfett', nach: 'neben Job und Familie loswerden' },
   video: null,

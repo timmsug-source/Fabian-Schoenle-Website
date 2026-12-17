@@ -19,6 +19,12 @@ const nextConfig = {
       // Fabian zieht von Karlsruhe in die Naehe von Frankfurt. Die alte Seite
       // ist zur Frankfurter geworden, Links und Rankings sollen mitziehen.
       { source: '/ernaehrungsberatung-karlsruhe', destination: '/ernaehrungsberatung-frankfurt', permanent: true },
+      // Die Video-Seiten der Werbestrecke hiessen anfangs /danke-<zielgruppe>.
+      // Erreichbar nur ueber das Formular, die Weiterleitung faengt
+      // gespeicherte Links ab.
+      { source: '/danke-it', destination: '/abnehm-guide-it/video', permanent: true },
+      { source: '/danke-chemie', destination: '/abnehm-guide-chemie/video', permanent: true },
+      { source: '/danke-finanz', destination: '/abnehm-guide-finanz/video', permanent: true },
     ];
   },
 };
