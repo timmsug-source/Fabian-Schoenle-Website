@@ -2,7 +2,7 @@
 
 import { cms, txt } from '@/lib/cms-text'
 import Image from 'next/image'
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Rich } from '@/components/Rich'
 import { FAQS, cmsFaqs, type FaqEintrag } from '@/lib/faq'
 import { metaLead } from '@/lib/meta'
@@ -17,6 +17,11 @@ type FAQSectionProps = {
   title2?: string
   /** Alle Antworten stehen von Anfang an offen und lassen sich einzeln zuklappen */
   alleOffen?: boolean
+  /** Nur die erste Antwort steht anfangs offen; weitere lassen sich dazu öffnen */
+  ersteOffen?: boolean
+  /** Das Bild wächst höchstens so hoch mit, wie die Fragen mit den ersten n
+      offenen Antworten wären. Öffnet man mehr, bleibt es stehen. */
+  bildHoeheBis?: number
   /** Blendet „Schreib mir direkt“ aus, etwa auf Landingpages mit nur einem Ziel */
   ohneNachricht?: boolean
   /** Blendet die goldene Linie am oberen Rand der Sektion aus */
@@ -26,19 +31,19 @@ type FAQSectionProps = {
   bild?: { src: string; alt: string; position?: string }
 }
 
-export default function FAQSection({ content = {}, items, label, title1, title2, alleOffen = false, ohneNachricht = false, ohneTrennlinie = false, bild }: FAQSectionProps) {
+export default function FAQSection({ content = {}, items, label, title1, title2, alleOffen = false, ersteOffen = false, bildHoeheBis, ohneNachricht = false, ohneTrennlinie = false, bild }: FAQSectionProps) {
   // Eigene Fragen haben Vorrang. Die CMS-Felder (faq1_frage …) gehören zur
   // Startseite und dürfen seitenspezifische Fragen nicht überschreiben.
   const eintraege: (FaqEintrag & { nr?: number })[] = items ?? cmsFaqs(content, FAQS)
   // Menge statt einzelnem Index, damit alleOffen mehrere zugleich offen halten
   // kann. Ohne alleOffen bleibt es beim Akkordeon: eine auf, die anderen zu.
   const [offen, setOffen] = useState<Set<number>>(
-    () => new Set(alleOffen ? eintraege.map((_, i) => i) : [])
+    () => new Set(alleOffen ? eintraege.map((_, i) => i) : ersteOffen && eintraege.length ? [0] : [])
   )
   function umschalten(i: number) {
     setOffen((vorher) => {
       const istOffen = vorher.has(i)
-      if (!alleOffen) return new Set(istOffen ? [] : [i])
+      if (!alleOffen && !ersteOffen) return new Set(istOffen ? [] : [i])
       const neu = new Set(vorher)
       if (istOffen) neu.delete(i)
       else neu.add(i)
@@ -46,6 +51,32 @@ export default function FAQSection({ content = {}, items, label, title1, title2,
     })
   }
   const bereichId = useId()
+  // Obergrenze fürs Bild (bildHoeheBis): Höhe der Fragenliste, als wären genau
+  // die ersten n Antworten offen. Gerechnet aus den Kästen selbst, damit sie zu
+  // jeder Bildschirmbreite und jedem Fragentext passt.
+  const listeRef = useRef<HTMLDivElement>(null)
+  const [bildMax, setBildMax] = useState<number | null>(null)
+  useEffect(() => {
+    const liste = listeRef.current
+    if (!bild || !bildHoeheBis || !liste) return
+    const messen = () => {
+      const kaesten = Array.from(liste.children) as HTMLElement[]
+      const abstand = parseFloat(getComputedStyle(liste).rowGap) || 0
+      let hoehe = abstand * (kaesten.length - 1)
+      kaesten.forEach((kasten, i) => {
+        const antwort = kasten.querySelector<HTMLElement>('[role="region"]')
+        const jetzt = antwort?.offsetHeight ?? 0
+        const voll = (antwort?.firstElementChild as HTMLElement | null)?.scrollHeight ?? 0
+        hoehe += kasten.offsetHeight - jetzt + (i < bildHoeheBis ? voll : 0)
+      })
+      setBildMax(Math.round(hoehe))
+    }
+    messen()
+    const beobachter = new ResizeObserver(messen)
+    beobachter.observe(liste)
+    return () => beobachter.disconnect()
+  }, [bild, bildHoeheBis])
+
   const [formOffen, setFormOffen] = useState(false)
   const [nachricht, setNachricht] = useState('')
   const [email, setEmail] = useState('')
@@ -112,7 +143,7 @@ export default function FAQSection({ content = {}, items, label, title1, title2,
         {/* Accordion, mit Bild daneben: Das Raster streckt die Bildspalte auf
             die Hoehe der Fragen, das Foto fuellt sie per object-cover. */}
         <div className={bild ? 'lg:grid lg:grid-cols-12 lg:gap-6' : undefined}>
-        <div className={`flex flex-col gap-3 animate-fade-up ${bild ? 'lg:col-span-7' : ''}`} style={{ animationDelay: '60ms' }}>
+        <div ref={listeRef} className={`flex flex-col gap-3 animate-fade-up ${bild ? 'lg:col-span-7' : ''}`} style={{ animationDelay: '60ms' }}>
           {eintraege.map((faq, i) => (
             <div
               key={i}
@@ -193,7 +224,7 @@ export default function FAQSection({ content = {}, items, label, title1, title2,
         {bild && (
           <div
             className="hidden lg:block lg:col-span-5 relative rounded-xl overflow-hidden animate-fade-up"
-            style={{ border: '1px solid rgba(201,168,76,0.2)', animationDelay: '120ms' }}
+            style={{ border: '1px solid rgba(201,168,76,0.2)', animationDelay: '120ms', ...(bildMax ? { maxHeight: bildMax } : {}) }}
           >
             <Image
               src={bild.src}

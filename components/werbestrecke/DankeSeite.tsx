@@ -246,12 +246,15 @@ export default function DankeSeite({ strecke }: { strecke: Werbestrecke }) {
 
       <LandingTermin id="termin" />
 
-      {/* Kurze Fragen im Akkordeon der Startseite */}
+      {/* Kurze Fragen im Akkordeon der Startseite. Nur die erste offen: Alle
+          offen zog den Abschnitt zu sehr in die Länge. Das Bild wächst nur mit,
+          bis die ersten beiden Antworten offen sind. */}
       <FAQSection
         items={danke.fragen}
         label={false}
         title1="Kurze Fragen"
-        alleOffen
+        ersteOffen
+        bildHoeheBis={2}
         ohneNachricht
         ohneTrennlinie
         bild={{ src: '/images/Fabian-Schoenle-Blick-Kamera.webp', alt: 'Fabian Schönle', position: 'center 22%' }}
