@@ -6,6 +6,8 @@ import { metaLeadNachWeiterleitung } from '@/lib/meta'
 
 /**
  * Die eigentliche Eingabemaske: Vorname, E-Mail, Telefon, Einwilligung.
+ * Das Telefonfeld lässt sich abschalten (`mitTelefon`), z. B. auf den
+ * Werbeseiten je Zielgruppe, die nur Vorname und E-Mail abfragen.
  *
  * Zwei Schritte in einem: Die Angaben gehen an /api/contact, damit die Anfrage
  * auch dann ankommt, wenn danach niemand mehr weiterklickt. Erst anschliessend
@@ -33,6 +35,12 @@ export type KontaktFormularProps = {
   weiterLeitungZu?: string
   /** Steht so in der Benachrichtigungsmail und zeigt, woher die Anfrage kam */
   quelle?: string
+  /** Beschriftung in den Feldern. Standard: „Dein Vorname“, „Deine E-Mail-Adresse“ */
+  platzhalter?: { name: string; email: string }
+  /** Telefonnummer abfragen (Pflichtfeld). Standard: ja */
+  mitTelefon?: boolean
+  /** Zusätzliche Zeile direkt unter dem Knopf, z. B. „Du siehst das Video direkt im Anschluss.“ */
+  unterKnopf?: string
 }
 
 export default function KontaktFormular({
@@ -41,6 +49,9 @@ export default function KontaktFormular({
   knopfLabel = 'Absenden & Termin wählen',
   weiterLeitungZu = CALENDLY_URL,
   quelle = 'Performance-Analyse (Werbeanzeige)',
+  platzhalter = { name: 'Dein Vorname', email: 'Deine E-Mail-Adresse' },
+  mitTelefon = true,
+  unterKnopf,
 }: KontaktFormularProps) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -56,7 +67,7 @@ export default function KontaktFormular({
     // Nur zaehlen, ob genug Ziffern da sind: Schreibweisen wie +49 170 1234567
     // oder 0170/1234567 sind alle in Ordnung, eine strengere Pruefung wuerde
     // nur gueltige Nummern abweisen.
-    if ((telefon.match(/\d/g) ?? []).length < 6) { setFehler('Bitte gib deine Telefonnummer an.'); return }
+    if (mitTelefon && (telefon.match(/\d/g) ?? []).length < 6) { setFehler('Bitte gib deine Telefonnummer an.'); return }
     if (!consent) { setFehler('Bitte stimme der Datenschutzerklärung zu.'); return }
 
     setFehler(null)
@@ -83,9 +94,11 @@ export default function KontaktFormular({
           <path d="M11 19l3.5 3.5L22 15" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
-      <p className="font-inter text-xs font-semibold uppercase tracking-widest text-center mb-3" style={{ color: '#7B8792' }}>
-        {kartenLabel}
-      </p>
+      {kartenLabel && (
+        <p className="font-inter text-xs font-semibold uppercase tracking-widest text-center mb-3" style={{ color: '#7B8792' }}>
+          {kartenLabel}
+        </p>
+      )}
       <h3 className="font-barlow font-bold text-2xl md:text-3xl text-center mb-8" style={{ color: '#E6E8EB' }}>
         {kartenTitel}
       </h3>
@@ -95,7 +108,7 @@ export default function KontaktFormular({
           type="text"
           value={name}
           onChange={(e) => { setName(e.target.value); setFehler(null) }}
-          placeholder="Dein Vorname"
+          placeholder={platzhalter.name}
           autoComplete="given-name"
           className="w-full rounded-xl px-5 py-4 font-inter text-sm md:text-base outline-none focus:border-[rgba(201,168,76,0.65)] transition-colors"
           style={feldStil}
@@ -104,13 +117,13 @@ export default function KontaktFormular({
           type="email"
           value={email}
           onChange={(e) => { setEmail(e.target.value); setFehler(null) }}
-          placeholder="Deine E-Mail-Adresse"
+          placeholder={platzhalter.email}
           autoComplete="email"
           className="w-full rounded-xl px-5 py-4 font-inter text-sm md:text-base outline-none focus:border-[rgba(201,168,76,0.65)] transition-colors"
           style={feldStil}
         />
 
-        <input
+        {mitTelefon && <input
           type="tel"
           value={telefon}
           onChange={(e) => { setTelefon(e.target.value); setFehler(null) }}
@@ -119,7 +132,7 @@ export default function KontaktFormular({
           inputMode="tel"
           className="w-full rounded-xl px-5 py-4 font-inter text-sm md:text-base outline-none focus:border-[rgba(201,168,76,0.65)] transition-colors"
           style={feldStil}
-        />
+        />}
 
         <label className="flex items-start gap-3 cursor-pointer select-none mt-1">
           <input
@@ -156,6 +169,11 @@ export default function KontaktFormular({
           )}
         </button>
 
+        {unterKnopf && (
+          <p className="font-inter text-sm text-center -mb-2" style={{ color: '#A6B0BA' }}>
+            {unterKnopf}
+          </p>
+        )}
         <p className="font-inter text-xs text-center" style={{ color: '#7B8792' }}>
           Deine Daten werden vertraulich behandelt.
         </p>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { SITE_NAME, SITE_URL } from '@/lib/constants'
-import type { Werbestrecke } from '@/lib/werbestrecke'
+import { OPT_IN_GEMEINSAM, type Werbestrecke } from '@/lib/werbestrecke'
 import LandingOptIn from '@/components/sections/LandingOptIn'
 import { GoldHervorhebung } from '@/components/ui/GoldAkzente'
 
@@ -141,10 +141,14 @@ export default function OptInSeite({ strecke }: { strecke: Werbestrecke }) {
       </header>
 
       <section className="relative max-w-5xl mx-auto px-4 md:px-8 pt-8 pb-16 md:pt-10 md:pb-24 flex flex-col items-center text-center">
-        {/* Überschrift = Titel des Videos, wortgleich auf der Danke-Seite, mit
-            derselben Hervorhebung an derselben Stelle. Bewusst ohne Dachzeile
-            darüber — der Text folgt Fabians Vorlage wortgleich, und die hat
-            keine. */}
+        {/* Vorzeile: ein ganzer Satz, deshalb nicht als Dachzeile in Versalien,
+            sondern als ruhiger Fließtext — kleiner als die Überschrift. */}
+        <p className="font-inter text-sm md:text-lg leading-relaxed max-w-3xl mx-auto mb-4 md:mb-5" style={{ color: '#A6B0BA' }}>
+          {optIn.vorzeile}
+        </p>
+
+        {/* Überschrift = Titel des Videos, wortgleich auf der Video-Seite, mit
+            derselben Hervorhebung an derselben Stelle. */}
         <h1 className="font-barlow font-bold text-[28px] md:text-5xl leading-[1.2] text-center max-w-5xl mx-auto mb-6" style={{ color: '#E6E8EB' }}>
           {h1.vor} <GoldHervorhebung>{h1.gold}</GoldHervorhebung> {h1.nach}
         </h1>
@@ -158,13 +162,18 @@ export default function OptInSeite({ strecke }: { strecke: Werbestrecke }) {
         <LandingOptIn
           bildSrc="/images/lp-video-setup.jpg"
           bildAlt="Fabian Schönle am Schreibtisch in seinem Video-Setup"
-          knopfLabel={optIn.knopf}
-          knopfUnterzeile="Kostenlos · kein Abo notwendig"
-          vorschauLabel={optIn.videoLabel}
+          knopfLabel={OPT_IN_GEMEINSAM.knopf}
+          knopfUnterzeile={OPT_IN_GEMEINSAM.knopfUnterzeile}
+          vorschauLabel={OPT_IN_GEMEINSAM.videoLabel}
           formular={{
-            kartenLabel: 'Fast geschafft',
-            kartenTitel: 'Kurz eintragen, dann startet das Video.',
-            knopfLabel: 'Video ansehen',
+            // Überschrift laut Copy ein Satz, ohne Dachzeile darüber
+            kartenLabel: '',
+            kartenTitel: OPT_IN_GEMEINSAM.popup.titel,
+            platzhalter: OPT_IN_GEMEINSAM.popup.platzhalter,
+            knopfLabel: OPT_IN_GEMEINSAM.popup.knopf,
+            unterKnopf: OPT_IN_GEMEINSAM.popup.unterKnopf,
+            // Laut Copy nur Vorname und E-Mail
+            mitTelefon: false,
             weiterLeitungZu: strecke.dankePfad,
             quelle: strecke.quelle,
           }}

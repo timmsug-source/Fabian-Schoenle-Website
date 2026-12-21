@@ -205,7 +205,8 @@ export default function DankeSeite({ strecke }: { strecke: Werbestrecke }) {
           </ScrollUnterstrich>
         </h2>
 
-        <ul className="grid md:grid-cols-3 gap-5 md:gap-6">
+        {/* Vier Punkte, der letzte ist die Zusammenarbeit — als 2 × 2 */}
+        <ul className="grid md:grid-cols-2 gap-5 md:gap-6 max-w-5xl mx-auto">
           {danke.bausteine.map((text, i) => (
             <li key={i} className="leistung-card karte-glow rounded-2xl p-7 flex items-start gap-4">
               <Haken id={`baustein-haken-${i}`} />
@@ -215,11 +216,6 @@ export default function DankeSeite({ strecke }: { strecke: Werbestrecke }) {
             </li>
           ))}
         </ul>
-
-        <p className="font-inter text-base md:text-lg leading-relaxed text-center max-w-2xl mx-auto mt-10" style={{ color: '#A6B0BA' }}>
-          Wenn es passt, zeige ich dir, wie eine Zusammenarbeit aussehen würde. Entscheiden kannst
-          du danach in Ruhe.
-        </p>
       </section>
 
       {/* Für wen das nichts ist */}
