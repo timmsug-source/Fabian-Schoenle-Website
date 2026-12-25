@@ -30,7 +30,7 @@ export type Werbestrecke = {
   h1: { vor: string; gold: string; nach: string }
   /** Video für die Video-Seite. null, solange es noch nicht geschnitten ist. */
   video: string | null
-  /** Vorschaubild auf beiden Seiten. Play-Knopf und Titel sind schon im Bild. */
+  /** Vorschaubild auf beiden Seiten, der Titel steht schon im Bild. */
   thumbnail: { src: string; alt: string }
   optIn: {
     seitentitel: string

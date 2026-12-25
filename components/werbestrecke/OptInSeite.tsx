@@ -161,7 +161,7 @@ export default function OptInSeite({ strecke }: { strecke: Werbestrecke }) {
         <LandingOptIn
           bildSrc={strecke.thumbnail.src}
           bildAlt={strecke.thumbnail.alt}
-          bildMitKnopf
+          bildMitTitel
           knopfLabel={OPT_IN_GEMEINSAM.knopf}
           knopfUnterzeile={OPT_IN_GEMEINSAM.knopfUnterzeile}
           vorschauLabel={OPT_IN_GEMEINSAM.videoLabel}

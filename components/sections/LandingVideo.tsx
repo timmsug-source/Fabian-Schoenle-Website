@@ -20,8 +20,8 @@ const POSTER_SRC = '/images/lp-video-setup.jpg'
 
 type LandingVideoProps = {
   src?: string | null
-  /** Eigenes Vorschaubild mit eingebautem Play-Knopf. Der goldene Knopf und der
-      Schleier entfallen dann, sie würden Gesicht und Titel verdecken. */
+  /** Eigenes Vorschaubild mit Titel im Bild. Der Schleier entfällt dann, der
+      goldene Play-Knopf sitzt trotzdem in der Mitte. */
   thumbnail?: { src: string; alt: string }
 }
 
@@ -56,16 +56,14 @@ export default function LandingVideo({ src: VIDEO_SRC = null, thumbnail }: Landi
             aria-label={VIDEO_SRC ? 'Video abspielen' : 'Video folgt in Kürze'}
           >
             {/* Knopf genau in der Mitte, der Hinweis getrennt am unteren Rand */}
-            {!thumbnail && (
-              <span
-                className="flex items-center justify-center w-12 h-12 md:w-20 md:h-20 rounded-full transition-transform group-hover:scale-105"
-                style={{ background: 'linear-gradient(135deg, #C9A84C, #E8D49A)' }}
-              >
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="#0B1525" aria-hidden="true">
-                  <path d="M8 5.5v13l11-6.5z" />
-                </svg>
-              </span>
-            )}
+            <span
+              className="flex items-center justify-center w-12 h-12 md:w-20 md:h-20 rounded-full transition-transform group-hover:scale-105"
+              style={{ background: 'linear-gradient(135deg, #C9A84C, #E8D49A)', ...(thumbnail ? { boxShadow: '0 4px 24px rgba(6,14,31,0.6)' } : {}) }}
+            >
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#0B1525" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5z" />
+              </svg>
+            </span>
             {!VIDEO_SRC && (
               <span className="absolute inset-x-0 bottom-[5%] md:bottom-[7%] text-center font-inter text-[10px] md:text-xs font-semibold uppercase tracking-widest" style={{ color: '#E8D49A' }}>
                 Video folgt in Kürze

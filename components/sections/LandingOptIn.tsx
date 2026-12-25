@@ -26,13 +26,13 @@ type LandingOptInProps = {
   knopfUnterzeile: string
   /** Kleine Zeile unter dem Abspielknopf der Vorschau, z. B. „Kostenloser Abnehm-Guide · ca. 20 Min.“ */
   vorschauLabel?: string
-  /** Das Bild bringt Play-Knopf und Titel schon mit: kein eigener Knopf, kein
-      Schleier, und die Beschriftung steht unter dem Bild statt darauf. */
-  bildMitKnopf?: boolean
+  /** Das Bild bringt den Titel schon mit: kein Schleier, und die Beschriftung
+      steht unter dem Bild statt darauf. Der Play-Knopf bleibt in der Mitte. */
+  bildMitTitel?: boolean
   formular: KontaktFormularProps
 }
 
-export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterzeile, vorschauLabel = 'Video ansehen', bildMitKnopf = false, formular }: LandingOptInProps) {
+export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterzeile, vorschauLabel = 'Video ansehen', bildMitTitel = false, formular }: LandingOptInProps) {
   const [offen, setOffen] = useState(false)
   const kasten = useRef<HTMLDivElement>(null)
   const knopf = useRef<HTMLButtonElement>(null)
@@ -72,7 +72,7 @@ export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterz
         type="button"
         onClick={() => setOffen(true)}
         aria-label="Formular öffnen und Video ansehen"
-        className={`group relative block w-full aspect-video rounded-xl overflow-hidden ${bildMitKnopf ? 'mb-4' : 'mb-10 md:mb-12'}`}
+        className={`group relative block w-full aspect-video rounded-xl overflow-hidden ${bildMitTitel ? 'mb-4' : 'mb-10 md:mb-12'}`}
         style={{
           background: '#0B1525',
           border: '1px solid rgba(201,168,76,0.4)',
@@ -80,33 +80,35 @@ export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterz
         }}
       >
         <Image src={bildSrc} alt={bildAlt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 900px" priority />
-        {!bildMitKnopf && <>
         {/* Leichter Schleier statt flächigem Abdunkeln: Fabian und das Setup
             sollen klar zu erkennen sein. Nur zum unteren Rand hin dunkler, damit
             die Beschriftung unter dem Knopf lesbar bleibt. */}
-        <span
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, rgba(6,14,31,0.12) 0%, rgba(6,14,31,0.18) 55%, rgba(6,14,31,0.55) 100%)' }}
-        />
+        {!bildMitTitel && (
+          <span
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(180deg, rgba(6,14,31,0.12) 0%, rgba(6,14,31,0.18) 55%, rgba(6,14,31,0.55) 100%)' }}
+          />
+        )}
         {/* Knopf genau in der Mitte, wie man es von Videos kennt. Die
             Beschriftung steht getrennt davon am unteren Rand, sonst rückte sie
             den Knopf aus der Mitte. */}
         <span className="absolute inset-0 flex items-center justify-center">
           <span
             className="flex items-center justify-center w-12 h-12 md:w-20 md:h-20 rounded-full transition-transform group-hover:scale-105"
-            style={{ background: 'linear-gradient(135deg, #C9A84C, #E8D49A)', boxShadow: '0 0 30px rgba(201,168,76,0.4)' }}
+            style={{ background: 'linear-gradient(135deg, #C9A84C, #E8D49A)', boxShadow: bildMitTitel ? '0 4px 24px rgba(6,14,31,0.6)' : '0 0 30px rgba(201,168,76,0.4)' }}
           >
             <svg width="26" height="26" viewBox="0 0 24 24" fill="#0B1525" aria-hidden="true">
               <path d="M8 5.5v13l11-6.5z" />
             </svg>
           </span>
         </span>
-        <span className="absolute inset-x-0 bottom-[5%] md:bottom-[7%] px-3 text-center font-inter text-[10px] md:text-xs font-semibold uppercase tracking-widest" style={{ color: '#E8D49A' }}>
-          {vorschauLabel}
-        </span>
-        </>}
+        {!bildMitTitel && (
+          <span className="absolute inset-x-0 bottom-[5%] md:bottom-[7%] px-3 text-center font-inter text-[10px] md:text-xs font-semibold uppercase tracking-widest" style={{ color: '#E8D49A' }}>
+            {vorschauLabel}
+          </span>
+        )}
       </button>
-      {bildMitKnopf && (
+      {bildMitTitel && (
         <p className="mb-8 md:mb-10 text-center font-inter text-[10px] md:text-xs font-semibold uppercase tracking-wide md:tracking-widest" style={{ color: '#E8D49A' }}>
           {vorschauLabel}
         </p>
