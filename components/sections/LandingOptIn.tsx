@@ -24,12 +24,15 @@ type LandingOptInProps = {
   bildAlt: string
   knopfLabel: string
   knopfUnterzeile: string
-  /** Kleine Zeile unter dem Abspielknopf der Vorschau, z. B. „Kostenloser Abnehm-Guide · ca. 15 Min.“ */
+  /** Kleine Zeile unter dem Abspielknopf der Vorschau, z. B. „Kostenloser Abnehm-Guide · ca. 20 Min.“ */
   vorschauLabel?: string
+  /** Das Bild bringt Play-Knopf und Titel schon mit: kein eigener Knopf, kein
+      Schleier, und die Beschriftung steht unter dem Bild statt darauf. */
+  bildMitKnopf?: boolean
   formular: KontaktFormularProps
 }
 
-export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterzeile, vorschauLabel = 'Video ansehen', formular }: LandingOptInProps) {
+export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterzeile, vorschauLabel = 'Video ansehen', bildMitKnopf = false, formular }: LandingOptInProps) {
   const [offen, setOffen] = useState(false)
   const kasten = useRef<HTMLDivElement>(null)
   const knopf = useRef<HTMLButtonElement>(null)
@@ -69,7 +72,7 @@ export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterz
         type="button"
         onClick={() => setOffen(true)}
         aria-label="Formular öffnen und Video ansehen"
-        className="group relative block w-full aspect-video rounded-xl overflow-hidden mb-10 md:mb-12"
+        className={`group relative block w-full aspect-video rounded-xl overflow-hidden ${bildMitKnopf ? 'mb-4' : 'mb-10 md:mb-12'}`}
         style={{
           background: '#0B1525',
           border: '1px solid rgba(201,168,76,0.4)',
@@ -77,6 +80,7 @@ export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterz
         }}
       >
         <Image src={bildSrc} alt={bildAlt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 900px" priority />
+        {!bildMitKnopf && <>
         {/* Leichter Schleier statt flächigem Abdunkeln: Fabian und das Setup
             sollen klar zu erkennen sein. Nur zum unteren Rand hin dunkler, damit
             die Beschriftung unter dem Knopf lesbar bleibt. */}
@@ -100,7 +104,13 @@ export default function LandingOptIn({ bildSrc, bildAlt, knopfLabel, knopfUnterz
         <span className="absolute inset-x-0 bottom-[5%] md:bottom-[7%] px-3 text-center font-inter text-[10px] md:text-xs font-semibold uppercase tracking-widest" style={{ color: '#E8D49A' }}>
           {vorschauLabel}
         </span>
+        </>}
       </button>
+      {bildMitKnopf && (
+        <p className="mb-8 md:mb-10 text-center font-inter text-[10px] md:text-xs font-semibold uppercase tracking-wide md:tracking-widest" style={{ color: '#E8D49A' }}>
+          {vorschauLabel}
+        </p>
+      )}
 
       <button
         ref={knopf}

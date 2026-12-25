@@ -179,7 +179,7 @@ export default function DankeSeite({ strecke }: { strecke: Werbestrecke }) {
         </p>
 
         <div className="w-full max-w-4xl">
-          <LandingVideo src={strecke.video} />
+          <LandingVideo src={strecke.video} thumbnail={strecke.thumbnail} />
         </div>
 
         <p className="font-inter text-base md:text-lg leading-relaxed max-w-2xl mx-auto mt-10 mb-8" style={{ color: '#C6CDD5' }}>

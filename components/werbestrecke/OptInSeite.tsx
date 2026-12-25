@@ -157,11 +157,11 @@ export default function OptInSeite({ strecke }: { strecke: Werbestrecke }) {
           {optIn.subline}
         </p>
 
-        {/* Vorschau mit dem Foto aus dem Video-Setup (Standbild aus vsl.mp4 in
-            voller Auflösung — vsl-poster.jpg ist nur 720 Pixel breit). */}
+        {/* Vorschau mit dem Thumbnail des Videos, je Zielgruppe ein eigenes. */}
         <LandingOptIn
-          bildSrc="/images/lp-video-setup.jpg"
-          bildAlt="Fabian Schönle am Schreibtisch in seinem Video-Setup"
+          bildSrc={strecke.thumbnail.src}
+          bildAlt={strecke.thumbnail.alt}
+          bildMitKnopf
           knopfLabel={OPT_IN_GEMEINSAM.knopf}
           knopfUnterzeile={OPT_IN_GEMEINSAM.knopfUnterzeile}
           vorschauLabel={OPT_IN_GEMEINSAM.videoLabel}

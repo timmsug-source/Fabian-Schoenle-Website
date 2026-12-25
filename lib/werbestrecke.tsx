@@ -30,6 +30,8 @@ export type Werbestrecke = {
   h1: { vor: string; gold: string; nach: string }
   /** Video für die Video-Seite. null, solange es noch nicht geschnitten ist. */
   video: string | null
+  /** Vorschaubild auf beiden Seiten. Play-Knopf und Titel sind schon im Bild. */
+  thumbnail: { src: string; alt: string }
   optIn: {
     seitentitel: string
     beschreibung: string
@@ -57,7 +59,7 @@ export type Werbestrecke = {
 
 /** Texte rund um Vorschau, Knopf und Eintragungs-Popup — für alle Zielgruppen gleich. */
 export const OPT_IN_GEMEINSAM = {
-  videoLabel: 'Kostenloser Abnehm-Guide als Video · ca. 15 Min.',
+  videoLabel: 'Kostenloser Abnehm-Guide als Video · ca. 20 Min.',
   knopf: 'Abnehm-Guide kostenlos freischalten',
   knopfUnterzeile: 'Kostenlos · sofort freigeschaltet',
   popup: {
@@ -142,11 +144,15 @@ const it: Werbestrecke = {
   dankePfad: '/abnehm-guide-it/video',
   quelle: 'Video-Landingpage ITler (Werbeanzeige)',
   h1: { vor: 'Wie ITler', gold: 'hartnäckiges Bauchfett', nach: 'neben Job und Familie loswerden' },
-  video: null,
+  video: '/videos/vsl-it.mp4',
+  thumbnail: {
+    src: '/images/vsl-thumbnail-it.webp',
+    alt: 'Abnehm-Guide für ITler ab 30: in 2027 endlich Bauchfett verlieren, obwohl du weißt, was zu tun ist',
+  },
   optIn: {
     seitentitel: 'Kostenloser Abnehm-Guide für ITler: Bauchfett loswerden – FS Performance Lab',
     beschreibung:
-      'Wie ITler hartnäckiges Bauchfett neben Job und Familie loswerden. Ohne Radikaldiät und ohne 5x die Woche Gym. Kostenloser Abnehm-Guide als Video, ca. 15 Minuten.',
+      'Wie ITler hartnäckiges Bauchfett neben Job und Familie loswerden. Ohne Radikaldiät und ohne 5x die Woche Gym. Kostenloser Abnehm-Guide als Video, ca. 20 Minuten.',
     vorzeile: 'ITler lösen jeden Tag komplexe Probleme. Beim eigenen Bauch kommen die meisten seit Jahren nicht weiter.',
     subline:
       'Ohne Radikaldiät, ohne 5x die Woche Gym und ohne Verzicht auf dein Lieblingsessen. Auch wenn du fünf Stunden am Stück vor dem Rechner sitzt.',
@@ -163,7 +169,7 @@ const it: Werbestrecke = {
     beschreibung:
       'Wie ITler hartnäckiges Bauchfett neben Job und Familie loswerden. Danach: kostenlose Abnehmanalyse, 20 Minuten, online.',
     intro:
-      'Nimm dir jetzt 15 Minuten. Du siehst die 5 Fehler, an denen es bei fast allen ITlern scheitert, und was du stattdessen tust. Am Ende zeige ich dir, wie du herausfindest, welche Hebel bei dir den Unterschied machen.',
+      'Nimm dir jetzt 20 Minuten. Du siehst die 5 Fehler, an denen es bei fast allen ITlern scheitert, und was du stattdessen tust. Am Ende zeige ich dir, wie du herausfindest, welche Hebel bei dir den Unterschied machen.',
     ctaText:
       'Du willst wissen, wo du stehst und welche Hebel du als ITler zuerst angehen solltest? Dann buch dir eine kostenlose Abnehmanalyse.',
     fallstudienTitel: 'Drei Männer mit Schreibtischjob und vollem Kalender, die ich begleitet habe',
@@ -209,11 +215,15 @@ const chemie: Werbestrecke = {
   dankePfad: '/abnehm-guide-chemie/video',
   quelle: 'Video-Landingpage Chemie & Pharma (Werbeanzeige)',
   h1: { vor: 'Wie Chemiker und Pharmaleute', gold: 'hartnäckiges Bauchfett', nach: 'neben Job und Familie loswerden' },
-  video: null,
+  video: '/videos/vsl-chemie.mp4',
+  thumbnail: {
+    src: '/images/vsl-thumbnail-chemie.webp',
+    alt: 'Abnehm-Guide für Chemiker & Pharma ab 30: in 2027 endlich Bauchfett verlieren, obwohl du den Stoffwechsel kennst',
+  },
   optIn: {
     seitentitel: 'Kostenloser Abnehm-Guide für Chemie & Pharma: Bauchfett loswerden – FS Performance Lab',
     beschreibung:
-      'Wie Chemiker und Pharmaleute hartnäckiges Bauchfett neben Job und Familie loswerden. Ohne Radikaldiät und ohne 5x die Woche Gym. Kostenloser Abnehm-Guide als Video, ca. 15 Minuten.',
+      'Wie Chemiker und Pharmaleute hartnäckiges Bauchfett neben Job und Familie loswerden. Ohne Radikaldiät und ohne 5x die Woche Gym. Kostenloser Abnehm-Guide als Video, ca. 20 Minuten.',
     vorzeile:
       'Viele in Chemie und Pharma wissen genau, wie der Fettstoffwechsel funktioniert. Den eigenen Bauch werden trotzdem die wenigsten los.',
     subline:
@@ -232,7 +242,7 @@ const chemie: Werbestrecke = {
     beschreibung:
       'Wie Chemiker und Pharmaleute hartnäckiges Bauchfett neben Job und Familie loswerden. Danach: kostenlose Abnehmanalyse, 20 Minuten, online.',
     intro:
-      'Nimm dir jetzt 15 Minuten. Du siehst, warum Bauchfett nicht gleich Bauchfett ist, an welchen 5 Fehlern es in Chemie und Pharma fast immer scheitert und was du stattdessen tust. Am Ende zeige ich dir, wie du herausfindest, welche Hebel bei dir den Unterschied machen.',
+      'Nimm dir jetzt 20 Minuten. Du siehst, warum Bauchfett nicht gleich Bauchfett ist, an welchen 5 Fehlern es in Chemie und Pharma fast immer scheitert und was du stattdessen tust. Am Ende zeige ich dir, wie du herausfindest, welche Hebel bei dir den Unterschied machen.',
     ctaText:
       'Du willst wissen, wo du stehst und welche Hebel du zuerst angehen solltest? Dann buch dir eine kostenlose Abnehmanalyse. Von einem, der selbst aus der Chemie kommt.',
     fallstudienTitel: 'Drei Männer mit vollem Kalender und viel Schreibtisch, die ich begleitet habe',
@@ -307,11 +317,15 @@ const finanz: Werbestrecke = {
   dankePfad: '/abnehm-guide-finanz/video',
   quelle: 'Video-Landingpage Finanzberater (Werbeanzeige)',
   h1: { vor: 'Wie Finanzberater', gold: 'hartnäckiges Bauchfett', nach: 'neben Job und Familie loswerden' },
-  video: null,
+  video: '/videos/vsl-finanz.mp4',
+  thumbnail: {
+    src: '/images/vsl-thumbnail-finanz.webp',
+    alt: 'Abnehm-Guide für Finanzberater ab 30: in 2027 endlich Bauchfett verlieren, trotz vollem Kalender',
+  },
   optIn: {
     seitentitel: 'Kostenloser Abnehm-Guide für Finanzberater: Bauchfett loswerden – FS Performance Lab',
     beschreibung:
-      'Wie Finanzberater hartnäckiges Bauchfett neben Job und Familie loswerden. Ohne klassische Diät und ohne 5x die Woche Gym. Kostenloser Abnehm-Guide als Video, ca. 15 Minuten.',
+      'Wie Finanzberater hartnäckiges Bauchfett neben Job und Familie loswerden. Ohne klassische Diät und ohne 5x die Woche Gym. Kostenloser Abnehm-Guide als Video, ca. 20 Minuten.',
     vorzeile:
       'Viele Finanzberater machen beim Abnehmen eigentlich vieles richtig. Und trotzdem spannt das Hemd jedes Jahr ein bisschen mehr.',
     subline:
@@ -329,7 +343,7 @@ const finanz: Werbestrecke = {
     beschreibung:
       'Wie Finanzberater hartnäckiges Bauchfett neben Job und Familie loswerden. Danach: kostenlose Abnehmanalyse, 20 Minuten, online.',
     intro:
-      'Nimm dir jetzt 15 Minuten. Du siehst die 5 Fehler, an denen es bei fast allen Finanzberatern scheitert, und was du stattdessen tust. Am Ende zeige ich dir, wie du herausfindest, welche Hebel bei dir den Unterschied machen.',
+      'Nimm dir jetzt 20 Minuten. Du siehst die 5 Fehler, an denen es bei fast allen Finanzberatern scheitert, und was du stattdessen tust. Am Ende zeige ich dir, wie du herausfindest, welche Hebel bei dir den Unterschied machen.',
     ctaText:
       'Du willst wissen, wo du stehst und welche Hebel du als Finanzberater zuerst angehen solltest? Dann buch dir eine kostenlose Abnehmanalyse.',
     fallstudienTitel: 'Drei Männer mit vollem Kalender, die ich begleitet habe. Zwei davon aus deiner Branche.',
