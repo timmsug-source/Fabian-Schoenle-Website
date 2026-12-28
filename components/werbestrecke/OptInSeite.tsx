@@ -172,8 +172,6 @@ export default function OptInSeite({ strecke }: { strecke: Werbestrecke }) {
             platzhalter: OPT_IN_GEMEINSAM.popup.platzhalter,
             knopfLabel: OPT_IN_GEMEINSAM.popup.knopf,
             unterKnopf: OPT_IN_GEMEINSAM.popup.unterKnopf,
-            // Laut Copy nur Vorname und E-Mail
-            mitTelefon: false,
             weiterLeitungZu: strecke.dankePfad,
             quelle: strecke.quelle,
           }}

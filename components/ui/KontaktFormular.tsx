@@ -6,8 +6,7 @@ import { metaLeadNachWeiterleitung } from '@/lib/meta'
 
 /**
  * Die eigentliche Eingabemaske: Vorname, E-Mail, Telefon, Einwilligung.
- * Das Telefonfeld lässt sich abschalten (`mitTelefon`), z. B. auf den
- * Werbeseiten je Zielgruppe, die nur Vorname und E-Mail abfragen.
+ * Das Telefonfeld lässt sich abschalten (`mitTelefon`).
  *
  * Zwei Schritte in einem: Die Angaben gehen an /api/contact, damit die Anfrage
  * auch dann ankommt, wenn danach niemand mehr weiterklickt. Erst anschliessend
@@ -35,8 +34,8 @@ export type KontaktFormularProps = {
   weiterLeitungZu?: string
   /** Steht so in der Benachrichtigungsmail und zeigt, woher die Anfrage kam */
   quelle?: string
-  /** Beschriftung in den Feldern. Standard: „Dein Vorname“, „Deine E-Mail-Adresse“ */
-  platzhalter?: { name: string; email: string }
+  /** Beschriftung in den Feldern. Standard: „Dein Vorname“, „Deine E-Mail-Adresse“, „Deine Telefonnummer“ */
+  platzhalter?: { name: string; email: string; telefon: string }
   /** Telefonnummer abfragen (Pflichtfeld). Standard: ja */
   mitTelefon?: boolean
   /** Zusätzliche Zeile direkt unter dem Knopf, z. B. „Du siehst das Video direkt im Anschluss.“ */
@@ -49,7 +48,7 @@ export default function KontaktFormular({
   knopfLabel = 'Absenden & Termin wählen',
   weiterLeitungZu = CALENDLY_URL,
   quelle = 'Performance-Analyse (Werbeanzeige)',
-  platzhalter = { name: 'Dein Vorname', email: 'Deine E-Mail-Adresse' },
+  platzhalter = { name: 'Dein Vorname', email: 'Deine E-Mail-Adresse', telefon: 'Deine Telefonnummer' },
   mitTelefon = true,
   unterKnopf,
 }: KontaktFormularProps) {
@@ -127,7 +126,7 @@ export default function KontaktFormular({
           type="tel"
           value={telefon}
           onChange={(e) => { setTelefon(e.target.value); setFehler(null) }}
-          placeholder="Deine Telefonnummer"
+          placeholder={platzhalter.telefon}
           autoComplete="tel"
           inputMode="tel"
           className="w-full rounded-xl px-5 py-4 font-inter text-sm md:text-base outline-none focus:border-[rgba(201,168,76,0.65)] transition-colors"

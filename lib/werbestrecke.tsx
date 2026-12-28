@@ -64,7 +64,7 @@ export const OPT_IN_GEMEINSAM = {
   knopfUnterzeile: 'Kostenlos · sofort freigeschaltet',
   popup: {
     titel: 'Fast geschafft: Trag dich ein und schalte deinen Abnehm-Guide frei.',
-    platzhalter: { name: 'Vorname', email: 'E-Mail-Adresse' },
+    platzhalter: { name: 'Vorname', email: 'E-Mail-Adresse', telefon: 'Handynummer' },
     knopf: 'Abnehm-Guide jetzt freischalten',
     unterKnopf: 'Du siehst das Video direkt im Anschluss.',
   },
