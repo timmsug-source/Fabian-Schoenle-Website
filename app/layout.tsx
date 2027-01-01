@@ -38,6 +38,11 @@ const barlowCondensed = Barlow_Condensed({
  * automatischen Dunkelmodus dadurch gar nicht erst an. `themeColor` färbt
  * zusätzlich die Browserleiste auf Android im Seitenhintergrund ein.
  */
+// Alle Seiten mindestens einmal am Tag neu erzeugen. Sonst bleibt die Jahreszahl
+// im Footer auf dem Stand des letzten Deploys stehen. Seiten mit eigenem,
+// kürzerem Wert (z. B. Startseite: 60 s) behalten ihren.
+export const revalidate = 86400
+
 export const viewport: Viewport = {
   colorScheme: 'dark',
   themeColor: '#060E1F',
